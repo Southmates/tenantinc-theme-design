@@ -1,0 +1,8 @@
+  :root {
+    --primary-color: {{ theme.global_colors.primary.color }};
+    --secondary-color: {{ theme.global_colors.secondary.color }};
+    --dark-color: rgb(10,15,20);
+    --bg-overlay: rgba(0, 0, 0, 0.5);
+    --body-font: {{ theme.global_fonts.primary.font }};
+    --heading-font: {{ theme.global_fonts.secondary.font }};
+  }

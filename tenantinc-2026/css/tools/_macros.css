@@ -1,0 +1,92 @@
+{###########################################################################}
+{########################   HubSpot Helper Macros   ########################}
+{###########################################################################}
+
+{## Table of contents:
+
+  1. Color Field CSS Mapper
+
+##}
+
+{% set macros = true %}
+
+{###########################################################################}
+{########################   Color Field CSS Mapper   #######################}
+{###########################################################################}
+
+{#
+
+Creation of an rgba value that maps from a color field
+
+Usage:
+
+* Inside CSS block for an element, call macro using the base name for the color field in your fields.json file
+* The macro checks to see if opacity has a set value and uses '1' as a fallback should the parameter be hidden or unset.
+
+Example:
+
+.my-selector {
+  color: {{ color('theme.color_field_name') }}
+}
+
+#}
+
+{% macro color(value) %}
+
+  {% set colorhex = value.color|convert_rgb %}
+  {% if value.opacity != null %}
+    {% set coloropacity = value.opacity / 100 %}
+  {% else %}
+    {% set coloropacity = '1' %}
+  {% endif %}
+
+
+  rgba({{ colorhex }}, {{ coloropacity }})
+
+{% endmacro %}
+
+
+{###########################################################################}
+{#########################   Split Border Fields   #########################}
+{###########################################################################}
+
+/* Get border colour from a border field */
+{% macro border_color(border_field) %}
+  {% set top_border_color = "rgba(" ~ border_field.top.color|convert_rgb ~ ", " ~ border_field.top.opacity / 100 ~ ")" %}
+  {% set right_border_color = "rgba(" ~ border_field.right.color|convert_rgb ~ ", " ~ border_field.right.opacity / 100 ~ ")" %}
+  {% set bottom_border_color = "rgba(" ~ border_field.bottom.color|convert_rgb ~ ", " ~ border_field.bottom.opacity / 100 ~ ")" %}
+  {% set left_border_color = "rgba(" ~ border_field.left.color|convert_rgb ~ ", " ~ border_field.left.opacity / 100 ~ ")" %}
+  {{ top_border_color }} {{ right_border_color }} {{ bottom_border_color }} {{ left_border_color }}
+{% endmacro %}
+
+/* Get border width from a border field */
+{% macro border_width(border_field) %}
+  {% set top_border_width = border_field.top.width.value ~ border_field.top.width.units %}
+  {% set right_border_width = border_field.right.width.value ~ border_field.right.width.units %}
+  {% set bottom_border_width = border_field.bottom.width.value ~ border_field.bottom.width.units %}
+  {% set left_border_width = border_field.left.width.value ~ border_field.left.width.units %}
+  {{ top_border_width }} {{ right_border_width }} {{ bottom_border_width }} {{ left_border_width}}
+{% endmacro %}
+
+/* Get border style from a border field */
+{% macro border_style(border_field) %}
+  {% set top_border_style = border_field.top.style %}
+  {% set right_border_style = border_field.right.style %}
+  {% set bottom_border_style = border_field.bottom.style %}
+  {% set left_border_style = border_field.left.style %}
+  {{ top_border_style }} {{ right_border_style }} {{ bottom_border_style }} {{ left_border_style }}
+{% endmacro %}
+
+
+{###########################################################################}
+{####################   Get Padding from Spacing Field   ###################}
+{###########################################################################}
+
+/* Get padding top / right / bottom / left from spacing field */
+{% macro padding(spacing_field) %}
+  {% set top_padding = spacing_field.padding.top.value ~ spacing_field.padding.top.units %}
+  {% set right_padding = spacing_field.padding.right.value ~ spacing_field.padding.right.units %}
+  {% set bottom_padding = spacing_field.padding.bottom.value ~ spacing_field.padding.bottom.units %}
+  {% set left_padding = spacing_field.padding.left.value ~ spacing_field.padding.left.units %}
+  {{ top_padding }} {{ right_padding }} {{ bottom_padding }} {{ left_padding }}
+{% endmacro %}

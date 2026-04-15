@@ -1,0 +1,60 @@
+<!--
+  templateType: global_partial
+  label: Website header
+-->
+<header class="header">
+
+  {# The link below is used for a navigation skipper which allows users navigating the site with their keyboard to skip over the site navigation. More information on the navigation skipper can be found here: https://github.com/HubSpot/cms-theme-boilerplate/wiki/Accessibility #}
+
+  <a href="#main-content" class="header__skip">Skip to content</a>
+
+  {# Main header #}
+
+  <div class="header__container content-wrapper py-2">
+
+    {# Header logo column #}
+
+    <div class="header__logo header__logo--main">
+      {% module "site_logo"
+        path="@hubspot/logo"
+        img={
+          "loading": "eager"
+        }
+      %}
+    </div>
+
+    {# Header navigation column #}
+
+    <div class="header__column">
+
+      {# Header navigation row one #}
+      <div class="header__row-1">
+        <div class="header__search header--element">
+          {% module "site_search"
+            path="../../modules/search_input",
+            label="Search",
+            field_label="Search",
+            placeholder=""
+          %}
+        </div>
+      </div>
+
+      {# Header navigation row two #}
+
+      <div class="header__row-2">
+        <div class="header--toggle header__navigation--toggle"></div>
+        <div class="header--toggle header__search--toggle"></div>
+        <div class="header__close--toggle"></div>
+        <div class="header__navigation header--element">
+          {% module "navigation-primary"
+            path="../../modules/menu",
+            label="Primary navigation"
+          %}
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</header>

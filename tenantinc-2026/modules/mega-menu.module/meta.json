@@ -1,0 +1,14 @@
+{
+  "content_tags" : [ {
+    "name" : "MENU",
+    "source" : "USER"
+  } ],
+  "global" : true,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "smart_type" : "NOT_SMART",
+  "categories" : [ "FUNCTIONALITY" ],
+  "host_template_types" : [ "PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "module_id" : 210720929799,
+  "label" : "Mega Menu Tennant Inc 2026",
+  "is_available_for_new_content" : true
+}

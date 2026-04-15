@@ -1,0 +1,56 @@
+<!--
+  templateType: global_partial
+  label: Website header
+-->
+
+<header class="top-0 left-0 right-0 z-50 bg-white border-b border-gray-200">
+
+  {# The link below is used for a navigation skipper which allows users navigating the site with their keyboard to skip over the site navigation. More information on the navigation skipper can be found here: https://github.com/HubSpot/cms-theme-boilerplate/wiki/Accessibility #}
+
+  <a href="#main-content" class="header__skip">Skip to content</a>
+
+  {# Main header #}
+
+  <div class="container px-5 relative">
+    
+    <div class="flex flex-wrap lg:gap-4 justify-between items-center py-3">
+
+      <div class="header__logo">
+        {% module "site_logo"
+          path="@hubspot/logo"
+          img={
+            "loading": "eager"
+          }
+        %}
+      </div>
+      
+      <button id="nav-toggler" class="navbar__toggler hamburger hamburger--slider xl:hidden" type="button">
+        <span class="hamburger-box">
+          <span class="hamburger-inner"></span>
+        </span>
+      </button>
+
+      <div id="nav-wrapper" class="header__nav__wrapper">
+
+        <div class="header__nav">
+          {% module "module_177569123210918" path="../../modules/mega-menu", label="mega-menu" %}
+        </div>
+
+        <div class="header__row-2 hidden">
+          <div class="header__search">
+            {% module "site_search"
+              path="../../modules/search_input",
+              label="Search",
+              field_label="Search",
+              placeholder=""
+            %}
+          </div>
+        </div>
+
+      </div>
+      
+    </div>
+
+  </div>
+
+</header>

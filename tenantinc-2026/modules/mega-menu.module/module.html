@@ -1,0 +1,106 @@
+{# Module dynamic styles #}
+
+{% require_css %}
+  <style>
+    {% scope_css %}
+    .mega-dropdown {
+      background: white;
+      color:{{theme.global_colors.secondary.color}};
+    }
+    
+    .mega-dropdown a {
+      color: {{theme.global_colors.secondary.color}};
+    }
+    
+    .toggler-arrow {
+      width: .875rem;
+      height: .875rem;
+    }
+    
+    @media (min-width:1280px) {
+      .mega-dropdown .container {
+        padding-left: 1.25rem;
+        padding-top: 1.25rem
+      }
+    }
+    
+    {% end_scope_css %}
+  </style>
+{% end_require_css %}
+    
+<nav id="main-nav" class="nav">
+  <ul class="navbar flex list-none {% if item.is_mega_menu %}mega-menu{% endif %}">
+    {% for item in module.menu_items %}
+    
+      {# Mega menu link #}
+      {% if item.is_mega_menu %}
+
+      <li class="navbar__item has-mega">
+        <div class="relative flex items-center gap-0">
+          <a href="{{ item.link.url.href }}" title="{{ item.text_label }}" class="navbar__link text-md font-medium block py-3 xl:pl-3 xl:pr-1 no-underline leading-snug">{{ item.text_label }}</a>
+          <button class="mega-dropdown__toggler block p-0 text-left text-md bg-transparent border-none leading-none" type="button" title="Toggle mega menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="toggler-arrow"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        {% if item.is_mega_menu %}
+          <div class="mega-dropdown">
+            <div class="container">
+              <div class="mega-dropdown__container grid gap-6 lg:gap-8 grid-cols-1 lg:grid-cols-4">
+                {% for col in item.mega_menu_columns %}
+                  <div class="mega-dropdown__col ml-4 lg:ml-0">
+                    <h4 class="font-semibold uppercase my-2">{{ col.column_title }}</h4>
+                    <ul class="mega-dropdown__items">
+                      {% for link in col.column_links %}
+                        <li>
+                          <a href="{{ link.link.url.href }}" class="mega-dropdown__link flex flex-wrap items-start no-underline py-3">
+                            {% if link.icon.src %}
+                            <span class="link-icon">
+                              <img src="{{ link.icon.src }}" alt="{{ link.title }}">
+                            </span>
+                             {% endif %}
+                            <div class="link-content grow-1">
+                              <span class="link-title block">{{ link.title }}</span>
+                              <p class="link-desc">{{ link.description }}</p>
+                            </div>
+                          </a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </li>
+
+      {% else %}
+    
+      {# Regularlink #}
+      <li class="navbar__item">
+        {% set href = item.link.url.href %}
+        {% if item.link.url.type is equalto "EMAIL_ADDRESS" %}
+          {% set href = "mailto:" + href %}
+        {% endif %}
+        {% set rel = [] %}
+        {% if item.link_field.no_follow %}
+          {% do rel.append("nofollow") %}
+        {% endif %}
+        {% if item.link_field.open_in_new_tab %}
+          {% do rel.append("noopener") %}
+        {% endif %}
+        <a href="{{ href }}"
+          {% if item.link_field.open_in_new_tab %}target="_blank"{% endif %}
+          {% if rel %}rel="{{ rel|join(" ") }}"{% endif %}
+          class="navbar__link text-md font-medium block py-3 lg:px-3 no-underline leading-snug"
+          title="{{ item.text_label }}"
+        >
+          {{ item.text_label }}
+        </a>
+      </li>
+      
+      {% endif %}
+
+    {% endfor %}
+  </ul>
+</nav>

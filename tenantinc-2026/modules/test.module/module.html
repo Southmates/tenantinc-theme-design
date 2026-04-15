@@ -1,0 +1,32 @@
+{% require_css %}
+	<style>
+		{% scope_css %}
+      h3 {
+        margin: 1.5rem 0
+      }
+
+      .hero__text {
+        background: yellow;
+        padding: 1.5rem
+      }
+    {% end_scope_css %}
+	</style>
+{% end_require_css %}
+
+<h3>
+  Embed HTML test:
+</h3>
+{{module.embed_field.embed_html}}
+
+<h3>
+  SVG como imagen:
+</h3>
+
+{% if module.image_field.src %}
+<img src="{{module.image_field.src}}" alt="" style="max-width: 100%; width: auto; height: auto;" />
+{% endif %}
+
+<h3>
+  Embed SVG como HTML test:
+</h3>
+{{module.embed_svg.embed_html}}

@@ -1,0 +1,168 @@
+/* Navigation skipper */
+
+.header__skip {
+  height: 1px;
+  left: -1000px;
+  overflow: hidden;
+  position: absolute;
+  text-align: left;
+  top: -1000px;
+  width: 1px;
+}
+
+.header__skip:hover,
+.header__skip:focus,
+.header__skip:active {
+  height: auto;
+  left: 0;
+  overflow: visible;
+  top: 0;
+  width: auto;
+}
+
+/* Logo */
+
+.header {
+ border-bottom: 1px solid #e5e8eb;
+}
+
+.header__logo {
+  height: auto;
+  max-width: 155px;
+  overflow: hidden;
+}
+
+.header__logo img {
+  max-width: 100%;
+  width: 100%;
+  height: auto
+}
+
+.header__logo .logo-company-name {
+  font-size: 1rem;
+}
+
+/* Nav */
+
+.header__nav__wrapper {
+  flex-basis: 100%
+}
+
+.menu__link,
+.header__logo .logo-company-name,
+.header__language-switcher-label-current,
+.header__language-switcher .lang_list_class li a {
+  color: {{ nav_font_color }};
+  font-family: {{ body_font.font }};
+}
+
+.menu__child-toggle-icon {
+  border-top-color: {{ nav_font_color }};
+}
+
+.menu .menu__link:hover,
+.menu .menu__link:focus,
+.header__language-switcher-label-current:hover,
+.header__language-switcher-label-current:focus,
+.header__language-switcher .lang_list_class li:hover a,
+.header__language-switcher .lang_list_class li a:focus {
+  color: {{ color_variant(nav_font_color, -40) }};
+}
+
+.menu__child-toggle-icon:hover,
+.menu__child-toggle-icon:focus {
+  border-top-color: {{ color_variant(nav_font_color, -40) }};
+}
+
+.menu .menu__link:active,
+.header__language-switcher-label-current:active,
+.header__language-switcher .lang_list_class li a:active {
+  color: {{ color_variant(nav_font_color, 40) }};
+}
+
+.menu__child-toggle-icon:active {
+  border-top-color: {{ color_variant(nav_font_color, 40) }};
+}
+
+.menu .menu__item--depth-1 > .menu__link--active-link:after {
+  background-color: {{ nav_font_color }};
+}
+
+@media (min-width: 767px) {
+  .menu .menu__submenu,
+  .header__language-switcher .lang_list_class {
+    {{ nav_drop_down_border }}
+    background-color: {{ nav_drop_down_bg_color }};
+  }
+
+  .menu__submenu--level-2 > .menu__item:first-child:before {
+    {{ nav_drop_down_border }}
+    background-color: {{ nav_drop_down_bg_color }};
+  }
+}
+
+.menu__submenu .menu__link,
+.menu__submenu .menu__link:hover,
+.menu__submenu .menu__link:focus {
+  color: {{ nav_drop_down_font_color }};
+  background-color: {{ nav_drop_down_bg_color }};
+}
+
+.header__language-switcher .lang_list_class:before {
+  border-bottom-color: {{ theme.header.menu.drop_downs.border.border.top.color }};
+}
+
+.menu__submenu .menu__link:hover,
+.menu__submenu .menu__link:focus,
+.header__language-switcher .lang_list_class li:hover,
+.menu__submenu--level-2 > .menu__item:first-child:hover:before,
+.menu__submenu--level-2 > .menu__item:first-child.focus:before {
+  background-color: {{ header_bg_color }};
+}
+
+.header__language-switcher .lang_list_class.first-active::after {
+  border-bottom-color: {{ header_bg_color }};
+}
+
+.header__language-switcher-label-current,
+.header__language-switcher .lang_list_class li a {
+  font-family: {{ body_font.font }};
+}
+
+.header__language-switcher-label-current:after {
+  border-top-color: {{ nav_font_color }};
+}
+
+@media(min-width: 1280px) {
+  .header {
+    position: fixed;
+  }
+  
+  .header__nav__wrapper {
+    flex-basis: auto;
+    display: block!important
+  }
+}
+
+@media(max-width: 1279px) {
+  .header__nav {
+    background-color: white;
+  }
+
+  .header__nav-toggle svg,
+  .menu-arrow svg {
+    fill: var(--secondary-color)
+  }
+  
+  /* Closed mobile nav */
+  .header__nav__wrapper {
+    height: 0;
+    overflow: hidden;
+    display: none
+  }
+  
+  .header__nav__wrapper.is-open {
+    display: block
+  }
+}
+}

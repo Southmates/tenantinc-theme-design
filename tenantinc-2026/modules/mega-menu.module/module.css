@@ -1,0 +1,67 @@
+.nav {
+  padding-top: 24px;
+}
+
+.navbar {
+  flex-direction: column
+}
+
+.mega-dropdown__toggler {
+  color: var(--secondary-color);
+}
+
+.navbar.mega-menu {
+  display: flex;
+  list-style: none;
+  color: white;
+}
+
+.navbar__link, .navbar__item span {
+  color: var(--secondary-color)};
+  cursor: pointer;
+}
+
+/* The mega dropdown */
+.mega-dropdown {
+  transition: all 0.3s ease;
+  z-index: 100;
+  width: 100%;
+}
+
+
+@media (min-width: 1280px) {
+  
+  .nav {
+    padding-top:0;
+  }
+
+  
+  .navbar {
+    flex-direction: row;
+    gap: 1rem
+  }
+  
+  .mega-dropdown {
+    box-shadow: 0 30px 30px rgba(0,0,0,0.2);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    visibility: hidden;
+    padding-top: 1.5rem;
+    padding-bottom: 1.25rem;
+  }
+  
+  .is-hovered .mega-dropdown {
+    opacity: 1!important;
+    visibility: visible!important;
+  }
+}
+
+@media (max-width: 1279px) {
+  .mega-dropdown {
+    overflow: hidden;
+    height: 0;
+  }
+}

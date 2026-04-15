@@ -1,0 +1,26 @@
+{
+  "content_tags" : [ {
+    "name" : "VIDEO",
+    "source" : "USER"
+  }, {
+    "name" : "MULTIMEDIA",
+    "source" : "USER"
+  } ],
+  "global" : false,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "categories" : [ "MEDIA" ],
+  "host_template_types" : [ "PAGE", "BLOG_POST", "BLOG_LISTING" ],
+  "module_id" : 210666615915,
+  "css_assets" : [ {
+    "autoload" : true,
+    "path" : "../../../@marketplace/inboundelements_com/SaaS_Elements/css/templates/_video.css",
+    "name" : "_video.css"
+  } ],
+  "js_assets" : [ {
+    "autoload" : true,
+    "path" : "../../../@marketplace/inboundelements_com/SaaS_Elements/js/video.js",
+    "name" : "video.js"
+  } ],
+  "icon" : "https://f.hubspotusercontent10.net/hubfs/8768169/Elements/Theme/module-icons/Elements%20-%20Video.svg",
+  "is_available_for_new_content" : true
+}
