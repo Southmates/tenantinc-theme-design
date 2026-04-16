@@ -45,7 +45,9 @@
 /* Nav */
 
 .header__nav__wrapper {
-  flex-basis: 100%
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column
 }
 
 .menu__link,
@@ -140,7 +142,9 @@
   
   .header__nav__wrapper {
     flex-basis: auto;
-    display: block!important
+    flex-direction: row;
+    gap: 5rem;
+    align-items: center;
   }
 }
 
@@ -151,7 +155,7 @@
 
   .header__nav-toggle svg,
   .menu-arrow svg {
-    fill: var(--secondary-color)
+    fill: var(--color-secondary)
   }
   
   /* Closed mobile nav */

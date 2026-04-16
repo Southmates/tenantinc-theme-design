@@ -1,7 +1,9 @@
   :root {
-    --primary-color: {{ theme.global_colors.primary.color }};
-    --secondary-color: {{ theme.global_colors.secondary.color }};
-    --dark-color: rgb(10,15,20);
+    --color-primary: {{ theme.global_colors.primary.color }};
+    --color-secondary: {{ theme.global_colors.secondary.color }};
+    --color-secondary-light: rgb(229 231 235);
+    --color-secondary-darker: rgb(137, 149, 166);
+    --color-dark: rgb(10,15,20);
     --bg-overlay: rgba(0, 0, 0, 0.5);
     --body-font: {{ theme.global_fonts.primary.font }};
     --heading-font: {{ theme.global_fonts.secondary.font }};
