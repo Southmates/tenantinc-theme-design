@@ -1,0 +1,10 @@
+{
+  "global" : false,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE" ],
+  "categories" : [ "forms_and_buttons" ],
+  "host_template_types" : [ "PAGE" ],
+  "module_id" : 211193696898,
+  "label" : "Buttons (row group)",
+  "icon" : "fontawesome-5.14.0:Pointer%20(Hand)",
+  "is_available_for_new_content" : true
+}

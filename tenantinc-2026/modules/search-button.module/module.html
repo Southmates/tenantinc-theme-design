@@ -1,0 +1,58 @@
+{% import "/tenantinc-2026/macros/icons.html" as macros %}
+
+<button type="button" class="showBtn p-2 -mr-1 rounded-lg text-[#697a92] hover:text-[#0A0F14] hover:bg-gray-100/80 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0F14]/20 focus-visible:ring-offset-2" aria-label="Search" aria-haspopup="dialog" aria-expanded="false">
+  {{macros.icon_search()}}
+</button>
+
+<div class="elements-overlay-search fixed inset-0 z-50 bg-black/80 opacity-0">
+  <div class="fixed left-[50%] top-[50%] grid translate-x-[-50%] translate-y-[-50%] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] w-full max-w-lg lg:max-w-[70vw] gap-0 overflow-hidden border border-gray-200/90 bg-white p-0 text-[#0A0F14] shadow-[0_24px_64px_-12px_rgba(10,15,20,0.12)] z-[100] sm:rounded-2xl [&>button]:text-[#8995a6] [&>button]:opacity-100 [&>button]:hover:bg-gray-100 [&>button]:hover:text-[#0A0F14] [&>button]:ring-offset-white">
+    <div class="px-8 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+      <button type="button" class="hideBtn p-2 -mr-1 rounded-lg text-[#697a92] hover:text-[#0A0F14] hover:bg-gray-100/80 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0F14]/20 focus-visible:ring-offset-2" aria-label="Search">
+        {{macros.icon_x()}}
+      </button>
+      <div class="search-panel">
+        <form action="/hs-search-results" style="background: none; border: none;">
+          <div class="flex flex-col sm:text-left space-y-3 text-left p-0">
+            <h2 class="text-[#0A0F14] font-semibold tracking-tight font-body text-xl">Search</h2>
+            <p id="radix-:r2:" class="text-[#697a92] text-sm leading-relaxed max-w-2xl">Find pages and resources across Tenant Inc.</p>
+          </div>
+          <div class="relative mt-6">
+            <input type="text" name="term" placeholder="Search products, solutions, resources..." autofocus
+              class="h-12 w-full !rounded-xl border border-gray-200 bg-[#fafbfc] !pl-4 !pr-10 text-sm text-[#0A0F14] placeholder:text-[#94a3b8] shadow-sm transition-colors focus:border-emerald/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald/15"
+            >
+            <button type="submit" aria-label="Submit" class="cursor-pointer border-0 absolute right-2 top-1/2 p-2 -translate-y-1/2 text-emerald" style="color: var(--color-primary)">
+              {{macros.icon_search()}}
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-8 suggestions">
+            <span class="text-xs font-medium text-[#8995a6] w-full mb-1 tracking-[0.2em] uppercase font-body">Suggested</span>
+            <button type="button" tabindex="-1" class="rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-medium text-[#697a92] shadow-sm transition-colors hover:border-emerald/35 hover:bg-emerald/[0.06] hover:text-[#0A0F14]">Mariposa</button>
+            <button type="button" tabindex="-1" class="rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-medium text-[#697a92] shadow-sm transition-colors hover:border-emerald/35 hover:bg-emerald/[0.06] hover:text-[#0A0F14]">Hummingbird</button>
+            <button type="button" tabindex="-1" class="rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-medium text-[#697a92] shadow-sm transition-colors hover:border-emerald/35 hover:bg-emerald/[0.06] hover:text-[#0A0F14]">Blog</button>
+            <button type="button" tabindex="-1" class="rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-medium text-[#697a92] shadow-sm transition-colors hover:border-emerald/35 hover:bg-emerald/[0.06] hover:text-[#0A0F14]">Book a meeting</button>
+          </div>
+          <input type="hidden" name="type" value="SITE_PAGE">
+          <input type="hidden" name="type" value="BLOG_POST">
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% require_js %}
+<script>
+  const suggestionButtons = document.querySelectorAll('.suggestions button');
+  suggestionButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const text = e.currentTarget.textContent.trim();
+      const container = e.currentTarget.closest('.suggestions').previousElementSibling;
+      const input = container.querySelector('input[name="term"]');
+
+      if (input) {
+        input.value = text;
+        input.focus();
+      }
+    });
+  });
+</script>
+{% end_require_js %}

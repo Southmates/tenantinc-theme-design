@@ -1,23 +1,22 @@
 document.addEventListener("DOMContentLoaded", () => {
-  /* Mobile nav */
-  const mobileQuery = window.matchMedia("(max-width: 1279px)");
-  const megaDropdownTogglers = document.querySelectorAll(".mega-dropdown__toggler");
-  const dropdownTogglers = document.querySelectorAll(".dropdown__toggler");
 
-  /* Smooth slide toggle animation */
-  function slideToggle(element, duration = 250) {
+  const isDesktop = window.matchMedia("(min-width: 1280px)");
+
+  const allDropdowns = document.querySelectorAll(".dropdown, .mega-dropdown");
+  const navItemsWithMenu = document.querySelectorAll(".navbar__item.has-dropdown, .navbar__item.has-mega");
+  const togglers = document.querySelectorAll(".dropdown__toggler, .mega-dropdown__toggler");
+
+  function slideToggle(element) {
     if (element.classList.contains("is-animating")) return;
 
     const isOpen = element.classList.contains("is-open");
-
     element.classList.add("is-animating");
 
     if (isOpen) {
       // CLOSE
       element.style.height = element.scrollHeight + "px";
-
       requestAnimationFrame(() => {
-        element.style.transition = `height ${duration}ms ease`;
+        element.style.transition = `height 100ms ease`;
         element.style.height = "0px";
       });
 
@@ -25,15 +24,14 @@ document.addEventListener("DOMContentLoaded", () => {
         element.classList.remove("is-open", "is-animating");
         element.style.removeProperty("height");
         element.style.removeProperty("transition");
-      }, duration);
-
+      }, 10);
     } else {
       // OPEN
       element.classList.add("is-open");
       element.style.height = "0px";
 
       requestAnimationFrame(() => {
-        element.style.transition = `height ${duration}ms ease`;
+        element.style.transition = `height 250ms ease`;
         element.style.height = element.scrollHeight + "px";
       });
 
@@ -41,149 +39,65 @@ document.addEventListener("DOMContentLoaded", () => {
         element.style.height = "auto";
         element.classList.remove("is-closed", "is-animating");
         element.style.removeProperty("transition");
-      }, duration);
+      }, 250);
     }
   }
 
-  /**
-   * Setup mobile mega dropdowns
-   */
-  function setupMegaDropdowns() {
-    const megaDropdowns = document.querySelectorAll(".mega-dropdown");
+  // 3. Mobile Clicks
+  togglers.forEach(toggler => {
+    toggler.addEventListener("click", () => {
+      // Ignore clicks on desktop
+      if (isDesktop.matches) return; 
 
-    megaDropdowns.forEach(dropdown => {
-      dropdown.classList.remove("is-open");
+      const parentItem = toggler.closest(".navbar__item");
+      const menu = parentItem?.querySelector(".dropdown, .mega-dropdown");
+      
+      if (menu) slideToggle(menu);
+    });
+  });
+
+  // 4. Desktop Hovers
+  navItemsWithMenu.forEach(item => {
+    let closeTimeout;
+    const menu = item.querySelector(".dropdown, .mega-dropdown");
+
+    item.addEventListener("mouseenter", () => {
+      // Ignore hovers on mobile
+      if (!isDesktop.matches) return; 
+      
+      clearTimeout(closeTimeout);
+      item.classList.add("is-hovered");
+      menu.classList.add("is-open");
+      menu.classList.remove("is-closed");
+    });
+
+    item.addEventListener("mouseleave", () => {
+      if (!isDesktop.matches) return;
+      
+      closeTimeout = setTimeout(() => {
+        item.classList.remove("is-hovered");
+        menu.classList.remove("is-open");
+        menu.classList.add("is-closed");
+      }, 10);
+    });
+  });
+
+  // 5. Cleanup
+  function handleBreakpointChange() {
+    allDropdowns.forEach(dropdown => {
+      dropdown.classList.remove("is-open", "is-closed", "is-animating");
       dropdown.style.removeProperty("height");
       dropdown.style.removeProperty("transition");
     });
 
-    megaDropdownTogglers.forEach(toggler => {
-      toggler.onclick = null;
-
-      if (mobileQuery.matches) {
-        toggler.onclick = () => {
-          const parentItem = toggler.closest(".navbar__item");
-          const megaDropdown = parentItem?.querySelector(".mega-dropdown");
-
-          if (megaDropdown?.classList.contains("mega-dropdown")) {
-            slideToggle(megaDropdown);
-          }
-        };
-      }
+    navItemsWithMenu.forEach(item => {
+      item.classList.remove("is-hovered");
     });
   }
 
-  setupMegaDropdowns();
+  // Listen for resize
+  isDesktop.addEventListener("change", handleBreakpointChange);
   
-  /**
-   * Setup mobile dropdowns
-   */
-  function setupDropdowns() {
-    const dropdowns = document.querySelectorAll(".dropdown");
-
-    dropdowns.forEach(dropdown => {
-      dropdown.classList.remove("is-open");
-      dropdown.style.removeProperty("height");
-      dropdown.style.removeProperty("transition");
-    });
-
-    dropdownTogglers.forEach(toggler => {
-      toggler.onclick = null;
-
-      if (mobileQuery.matches) {
-        toggler.onclick = () => {
-          const parentItem = toggler.closest(".navbar__item");
-          const dropdown = parentItem?.querySelector(".dropdown");
-
-          if (dropdown?.classList.contains("dropdown")) {
-            slideToggle(dropdown);
-          }
-        };
-      }
-    });
-  }
-  
-  setupDropdowns();
-  
-  mobileQuery.addEventListener("change", setupMegaDropdowns);
-  mobileQuery.addEventListener("change", setupDropdowns);
-  
-
-  // Desktop
-  
-  const desktopQuery = window.matchMedia("(min-width: 1280px)");
-  
-  // Deskop mega dropdowns
-  const navMegaItems = document.querySelectorAll(".navbar__item.has-mega");
-
-  function setupDesktopMegaHover() {
-    navMegaItems.forEach(item => {
-      item.onmouseenter = null;
-      item.onmouseleave = null;
-      const menu = item.querySelector(".mega-dropdown");
-
-      if (desktopQuery.matches) {
-        let closeTimeout;
-
-        item.onmouseenter = () => {
-          clearTimeout(closeTimeout);
-          item.classList.add("is-hovered");
-          menu.classList.add("is-open");
-        };
-
-        item.onmouseleave = () => {
-          closeTimeout = setTimeout(() => {
-            item.classList.remove("is-hovered");
-            menu.classList.add("is-closed");
-            menu.classList.remove("is-open");
-          }, 10); // delay in ms
-        };
-      } else {
-        item.classList.remove("is-hovered");
-        menu.classList.add("is-closed");
-        menu.classList.remove("is-open");
-      }
-    });
-  }
-
-  setupDesktopMegaHover();
-  desktopQuery.addEventListener("change", setupDesktopMegaHover);
-  
-  // Desktop dropdowns
-  
-  const navDropdownItems = document.querySelectorAll(".navbar__item.has-dropdown");
-  
-  function setupDesktopDropdownHover() {
-    navDropdownItems.forEach(item => {
-      item.onmouseenter = null;
-      item.onmouseleave = null;
-      const menu = item.querySelector(".dropdown");
-
-      if (desktopQuery.matches) {
-        let closeTimeout;
-
-        item.onmouseenter = () => {
-          clearTimeout(closeTimeout);
-          item.classList.add("is-hovered");
-          menu.classList.add("is-open");
-        };
-
-        item.onmouseleave = () => {
-          closeTimeout = setTimeout(() => {
-            item.classList.remove("is-hovered");
-            menu.classList.add("is-closed");
-            menu.classList.remove("is-open");
-          }, 10); // delay in ms
-        };
-      } else {
-        item.classList.remove("is-hovered");
-        menu.classList.add("is-closed");
-        menu.classList.remove("is-open");
-      }
-    });
-  }
-
-  setupDesktopDropdownHover();
-  desktopQuery.addEventListener("change", setupDesktopDropdownHover);
-  
+  // Initialize state on load
+  handleBreakpointChange();
 });

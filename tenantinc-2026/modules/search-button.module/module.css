@@ -1,0 +1,10 @@
+.elements-overlay-search {
+   display: none;
+   transition: 0.15s ease-in-out;
+}
+
+.elements-overlay-search .hideBtn {
+   position: absolute;
+   right: .5rem;
+   top: .5rem;
+}

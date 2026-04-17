@@ -50,6 +50,10 @@
   flex-direction: column
 }
 
+.header__nav-secondary {
+  z-index: 2
+}
+
 .menu__link,
 .header__logo .logo-company-name,
 .header__language-switcher-label-current,
@@ -136,15 +140,13 @@
 }
 
 @media(min-width: 1280px) {
-  .header {
-    position: fixed;
-  }
   
   .header__nav__wrapper {
     flex-basis: auto;
     flex-direction: row;
     gap: 5rem;
     align-items: center;
+    justify-content: space-between;
   }
 }
 
@@ -168,5 +170,4 @@
   .header__nav__wrapper.is-open {
     display: block
   }
-}
 }

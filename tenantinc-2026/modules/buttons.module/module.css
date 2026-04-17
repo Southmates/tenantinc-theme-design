@@ -1,0 +1,52 @@
+.button-black {
+  background-color: rgba(10,15,20,1);
+  border-color: rgba(10,15,20,1);
+  color: white;
+}
+
+.button-black:hover,
+.button-black:focus,
+.button-black:active {
+  background-color: rgba(10,15,20,.9);
+  color: white;
+}
+
+.button-white {
+  background-color: white;
+  border-color: white;
+  color: var(--color-dark);
+}
+
+.button-white:hover,
+.button-white:focus,
+.button-white:active {
+  background-color: rgba(10,15,20,.05);
+  color: var(--color-dark);
+}
+
+.button-primary {
+  background-color: hsl(var(--brand));
+  border-color: hsl(var(--brand));
+  color: white;
+}
+
+.button-primary:hover,
+.button-primary:focus,
+.button-primary:active {
+  background-color: hsl(var(--brand) / var(--tw-bg-opacity, .9));
+  color: white;
+}
+
+.button-outline-white {
+  background-color: white;
+  border-color: rgb(10 15 20 / var(--tw-bg-opacity, 0.2));
+  color: var(--color-dark);
+}
+
+.button-outline-white:hover,
+.button-outline-white:focus,
+.button-outline-white:active {
+  background-color: rgba(10,15,20,.05);
+  border-color: rgb(10 15 20 / var(--tw-bg-opacity, 0.2));
+  color: var(--color-dark);
+}

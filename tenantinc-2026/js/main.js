@@ -1,12 +1,7 @@
 (function () {
-  // Variables
-  var search = document.querySelector('.header__search');
-  var searchToggle = document.querySelector('.header__search--toggle');
-  var closeToggle = document.querySelector('.header__close--toggle');
-  var allElements = document.querySelectorAll(
-    '.header--element, .header--toggle'
-  );
+
   var emailGlobalUnsub = document.querySelector('input[name="globalunsub"]');
+  
 
   // Functions
 
@@ -18,20 +13,6 @@
       document.addEventListener('DOMContentLoaded', callback);
     }
   }
-
-
-  // Function for toggling mobile search field
-  function toggleSearch() {
-    allToggles.forEach(function (toggle) {
-      toggle.classList.toggle('hide');
-    });
-
-    search.classList.toggle('open');
-    searchToggle.classList.toggle('open');
-
-    closeToggle.classList.toggle('show');
-  }
-
 
   // Function to disable the other checkbox inputs on the email subscription system page template
   function toggleDisabled() {
@@ -57,15 +38,45 @@
       return;
     } else {
 
-      // Function dependent on search field
-      if (searchToggle) {
-        searchToggle.addEventListener('click', toggleSearch);
-      }
-
       // Function dependent on email unsubscribe from all input
       if (emailGlobalUnsub) {
         emailGlobalUnsub.addEventListener('change', toggleDisabled);
       }
+      
+      // Search
+      const hideBtn = document.querySelectorAll('.hideBtn');
+      const showBtn = document.querySelectorAll('.showBtn');
+      
+      if( hideBtn ) {
+        hideBtn.forEach(btn => {
+          btn.addEventListener('click', hideSearch);
+        });
+      }
+      
+      if( showBtn ) {
+        showBtn.forEach(btn => {
+          btn.addEventListener('click', showSearch);
+        });
+      }
+
+      function showSearch(e) {
+        const element = e.currentTarget.nextElementSibling;
+        if(element) {
+          element.style.display = "block";
+          setTimeout(function() { 
+            element.style.opacity = 1;
+          }, 100);
+        }
+      }
+
+      function hideSearch(e) {
+         const element = e.currentTarget.closest('.elements-overlay-search');
+         element.style.opacity = 0;
+         setTimeout(function() { 
+           element.style.display = "none"; 
+         }, 200);
+      }
+
       
       // Mobile nav
 
