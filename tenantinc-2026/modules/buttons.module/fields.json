@@ -33,7 +33,7 @@
     "default" : {
       "url" : {
         "content_id" : null,
-        "href" : "https://www.hubspot.com",
+        "href" : "https://www.tenantinc.com/",
         "type" : "EXTERNAL"
       },
       "no_follow" : false,
@@ -46,7 +46,7 @@
     "required" : false,
     "locked" : false,
     "display" : "select",
-    "choices" : [ [ "black", "Black" ], [ "white", "White" ], [ "primary", "Primary" ], [ "outline_white", "Outline white" ] ],
+    "choices" : [ [ "black", "Black" ], [ "white", "White" ], [ "primary", "Primary" ], [ "outline-white", "Outline white" ] ],
     "multiple" : false,
     "reordering_enabled" : true,
     "preset" : null,
@@ -104,7 +104,7 @@
     "link" : {
       "url" : {
         "content_id" : null,
-        "href" : "https://www.hubspot.com",
+        "href" : "https://www.tenantinc.com/",
         "type" : "EXTERNAL"
       },
       "no_follow" : false,
@@ -121,72 +121,34 @@
   } ]
 }, {
   "id" : "styles",
-  "name" : "styles",
+  "name" : "style",
   "label" : "Styles",
   "required" : false,
   "locked" : false,
   "children" : [ {
-    "id" : "styles.spacing",
+    "id" : "23be83b9-6013-2950-6cb9-fae69859a2c0",
     "name" : "spacing",
     "label" : "Spacing",
     "required" : false,
     "locked" : false,
-    "children" : [ {
-      "id" : "styles.spacing.spacing",
-      "name" : "spacing",
-      "label" : "Spacing",
-      "required" : false,
-      "locked" : false,
-      "display_width" : null,
-      "type" : "spacing",
-      "default" : { }
-    } ],
-    "tab" : "STYLE",
-    "expanded" : false,
-    "group_occurrence_meta" : null,
     "display_width" : null,
-    "type" : "group",
-    "default" : {
-      "spacing" : { }
-    }
+    "type" : "spacing",
+    "default" : { }
   }, {
-    "id" : "styles.alignment",
+    "id" : "684b8298-e7a8-d543-c4cd-f93f942091c1",
     "name" : "alignment",
     "label" : "Alignment",
     "required" : false,
     "locked" : false,
-    "children" : [ {
-      "id" : "styles.alignment.alignment",
-      "name" : "alignment",
-      "label" : "Alignment",
-      "inline_help_text" : "Horizontal alignment of the buttons in relation to the row (desktop mode).",
-      "required" : false,
-      "locked" : false,
-      "alignment_direction" : "HORIZONTAL",
-      "display_width" : null,
-      "type" : "alignment",
-      "default" : { }
-    } ],
-    "tab" : "STYLE",
-    "expanded" : false,
-    "group_occurrence_meta" : null,
+    "alignment_direction" : "BOTH",
     "display_width" : null,
-    "type" : "group",
-    "default" : {
-      "alignment" : { }
-    }
+    "type" : "alignment",
+    "default" : { }
   } ],
   "tab" : "STYLE",
   "expanded" : false,
   "group_occurrence_meta" : null,
   "display_width" : null,
   "type" : "group",
-  "default" : {
-    "spacing" : {
-      "spacing" : { }
-    },
-    "alignment" : {
-      "alignment" : { }
-    }
-  }
+  "default" : { }
 } ]

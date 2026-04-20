@@ -1,0 +1,33 @@
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+{% if module.column %}
+<div class="grid flex-1 grid-cols-2 gap-10 sm:gap-12 md:grid-cols-4 lg:gap-10">
+  {% for col in module.column %}
+  <div>
+    <a 
+      {{ ui.link_attrs(col.title_link) }}
+      class="font-body text-xs font-bold uppercase tracking-[0.2em] text-white no-underline mb-5 inline-block hover:text-white/95 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-brand rounded-sm"
+    >
+      {{ col.col_title }}
+    </a>
+
+    {% if col.link_group %}
+    <ul class="space-y-3">
+      {% for item in col.link_group %}
+      <li class="opacity-80">
+        <a 
+          {{ ui.link_attrs(item.link_field) }}
+          class="group font-body text-sm text-white/90 no-underline leading-relaxed transition-[color,transform] duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-brand rounded-sm inline-block hover:translate-x-0.5"
+        >
+          <span class="bg-gradient-to-r from-white to-white bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-px transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
+            {{ item.link_label }}
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

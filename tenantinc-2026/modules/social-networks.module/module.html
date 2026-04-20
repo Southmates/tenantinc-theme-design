@@ -1,0 +1,15 @@
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+{% if module.networks %}
+<nav aria-label="Tenant Inc. on social media" class="flex flex-wrap items-center gap-3 sm:justify-end">
+  {% for item in module.networks %}
+    <a 
+       {{ ui.link_attrs(item.social_link) }} 
+       aria-label="{{item.social_label}}" title="{{item.social_label}}"
+       class="flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 text-{{module.color}} hover:text-{{module.color}} border border-{{module.color}}/70 hover:border-{{module.color}} hover:bg-{{module.color}}/10 hover:scale-105 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand active:scale-95"
+    >
+      {% if item.social_svg_icon %}{{item.social_svg_icon}}{% endif %}
+    </a>
+  {% endfor %}
+</nav>
+{% endif %}

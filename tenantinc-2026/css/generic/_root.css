@@ -16,7 +16,7 @@
     --card-foreground: 210 40% 5%;
     --popover: 0 0% 100%;
     --popover-foreground: 210 40% 5%;
-    --primary: 210 100% 93%;
+    --primary: 0 0% 13%;
     --primary-foreground: 210 20% 98%;
     --secondary: 215 16% 47%;
     --secondary-foreground: 0 0% 100%;
@@ -51,4 +51,5 @@
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 185 87% 41%;
+    --gradient-brand: linear-gradient(90deg, hsl(var(--brand) / 0.45), hsl(var(--brand)), #0A0F14)
   }

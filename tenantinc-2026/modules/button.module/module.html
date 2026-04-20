@@ -1,96 +1,95 @@
-{% import "/tenantinc-2026/macros/icons.html" as macros %}
+{% import "/tenantinc-2026/macros/icons.html" as icons %}
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
 
 {% require_css %}
   <style>
     {% scope_css %}
 
-      {% if module.styles.alignment.alignment %}
+      {% if module.styles.alignment %}
         .button-wrapper {
-          text-align: {{ module.styles.alignment.alignment.horizontal_align }};
+          text-align: {{ module.styles.alignment.horizontal_align }};
         }
       {% endif %}
 
+      .button svg {
+        height: 16px;
+        width: auto;
+      }
+
+      {% if module.button_style == "black" %}
+        {% set button_bg = "rgba(10,15,20,1)" %}
+        {% set button_border = "rgba(10,15,20,1)" %}
+        {% set button_color = "white" %}
+        {% set button_hover_bg = "rgba(10,15,20,.9)" %}
+        {% set button_hover_border = "rgba(10,15,20,.9)" %}
+        {% set button_hover_color = "white" %}
+
+      {% elif module.button_style == "white" %}
+        {% set button_bg = "white" %}
+        {% set button_border = "white" %}
+        {% set button_color = "var(--color-dark)" %}
+        {% set button_hover_bg = "rgba(10,15,20,.05)" %}
+        {% set button_hover_border = "white" %}
+        {% set button_hover_color = "var(--color-dark)" %}
+
+      {% elif module.button_style == "primary" %}
+        {% set button_bg = "hsl(var(--brand))" %}
+        {% set button_border = "hsl(var(--brand))" %}
+        {% set button_color = "white" %}
+        {% set button_hover_bg = "hsl(var(--brand) / var(--tw-bg-opacity, .9))" %}
+        {% set button_hover_border = "hsl(var(--brand) / var(--tw-border-opacity, .9))" %}
+        {% set button_hover_color = "white" %}
+
+      {% elif module.button_style == "outline_white" %}
+        {% set button_bg = "white" %}
+        {% set button_border = "rgba(10,15,20,.2)" %}
+        {% set button_color = "var(--color-dark)" %}
+        {% set button_hover_bg = "white" %}
+        {% set button_hover_border = "rgba(10,15,20,.2)" %}
+        {% set button_hover_color = "var(--color-dark)" %}
+
+      {% elif module.button_style == "link" %}
+        {% set button_bg = "transparent" %}
+        {% set button_border = "transparent" %}
+        {% set button_color = "var(--color-secondary)" %}
+        {% set button_hover_bg = "transparent" %}
+        {% set button_hover_border = "transparent" %}
+        {% set button_hover_color = "var(--color-dark)" %}
+
+      {% endif %}
+
       .button {
-        {% if module.button_style == 'black' %}
-          background-color: rgba(10,15,20,1);
-          border-color: rgba(10,15,20,1);
-          color: white;
-        {% elif module.button_style == 'white' %}
-          background-color: white;
-          border-color: white;
-          color: var(--color-dark);
-        {% elif module.button_style == 'primary' %}
-          background-color: hsl(var(--brand));
-          border-color: hsl(var(--brand));
-          color: white;
-        {% elif module.button_style == 'outline_white' %}
-          background-color: white;
-          border-color: rgba(10,15,20,.2)
-          color: var(--color-dark);
-        {% endif %}
+        background-color: {{ button_bg }};
+        border-color: {{ button_border }};
+        color: {{ button_color }};
       }
 
       .button:hover,
       .button:focus,
       .button:active {
-        {% if module.button_style == 'black' %}
-          background-color: rgba(10,15,20,.9);
-          color: white;
-        {% elif module.button_style == 'white' %}
-          background-color: rgba(10,15,20,.05);
-          color: var(--color-dark);
-        {% elif module.button_style == 'primary' %}
-          background-color: hsl(var(--brand) / var(--tw-bg-opacity, .9));
-          color: white;
-        {% elif module.button_style == 'outline_white' %}
-          background-color: white;
-          border-color: rgba(10,15,20,.2);
-          color: var(--color-dark);
-        {% endif %}
-      }
-    
-      .button svg {
-        height: 16px;
-        width: auto;
+        background-color: {{ button_hover_bg }};
+        border-color: {{ button_hover_border }};
+        color: {{ button_hover_color }};
       }
 
     {% end_scope_css %}
   </style>
 {% end_require_css %}
 
-{# Sets attributes used for the link field #}
+{% set common_classes = 'button flex inline-flex items-center justify-center text-sm whitespace-nowrap leading-normal' %}
+{% set link_classes = 'font-medium px-2 py-2' %}
+{% set not_link_classes = 'border font-semibold px-8 py-3 rounded-full shadow-sm' %}
 
-{% set href = module.link.url.href %}
-{% if module.link.url.type == "EMAIL_ADDRESS" %}
-  {% set href = "mailto:" + href %}
-{% endif %}
-{% set rel = [] %}
-{% if module.link.no_follow %}
-  {% do rel.append("nofollow") %}
-{% endif %}
-{% if module.link.open_in_new_tab %}
-  {% do rel.append("noopener") %}
-{% endif %}
-
-{# Set icon #}
-{% if module.icon == 'arrow-right' %}
-  {% set icon = macros.icon_arrow_right() %}
-{% elif module.icon == 'chevron-down' %}
-  {% set icon = macros.icon_chevron_down() %}
-{% elif module.icon == 'play' %}
-  {% set icon = macros.icon_play() %}
-{% endif %}
+{% set icon = icons.render_icon(module.icon) %}
 
 {# Button #}
 
 <div class="button-wrapper">
-  <a 
-   class="button flex inline-flex items-center justify-center text-sm whitespace-nowrap leading-normal {% if module.button_style != 'link' %}border font-semibold px-8 py-3 rounded-full shadow-sm{% else %}font-medium px-2 py-2{% endif %} {% if module.icon != 'none' %}gap-3{% endif %}"
-   href="{{ href|escape_url }}"
-   {% if module.link.open_in_new_tab %}target="_blank"{% endif %}
-   {% if rel %}rel="{{ rel|join(" ")|escape_attr }}"{% endif %}
+  <a
+    {{ ui.link_attrs(module.link) }}
+     class="{{common_classes}} {% if module.button_style != 'link' %}{{not_link_classes}}{% else %}{{link_classes}}{% endif %} {% if module.icon != 'none' %}gap-3{% endif %}"
   >
     {{ module.button_text|escape_html }}
-    {% if module.icon != 'none' %}{{icon}}{% endif %}
+    {% if module.icon != 'none' %}{{ icon }}{% endif %}
   </a>
 </div>

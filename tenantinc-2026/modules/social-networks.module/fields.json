@@ -1,0 +1,83 @@
+[ {
+  "id" : "69c4e34c-0431-c0b9-cc6e-51943820675e",
+  "name" : "networks",
+  "label" : "Networks",
+  "required" : false,
+  "locked" : true,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 1
+  },
+  "children" : [ {
+    "id" : "85d73abe-5370-8b3b-46bb-f3a1b50267b2",
+    "name" : "social_label",
+    "label" : "Label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text",
+    "default" : "Tenant Inc on..."
+  }, {
+    "id" : "01b7fa5d-b1c1-05cb-eefa-b4e1e245c112",
+    "name" : "social_link",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL" ],
+    "show_advanced_rel_options" : false,
+    "display_width" : null,
+    "type" : "link",
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "href" : "https://facebook.com",
+        "type" : "EXTERNAL"
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "id" : "04720ea9-28ae-e1b8-b2e2-92f7e2de15a2",
+    "name" : "social_svg_icon",
+    "label" : "SVG icon code",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "display_width" : null,
+  "type" : "group",
+  "default" : [ {
+    "social_label" : "Tenant Inc on...",
+    "social_link" : {
+      "url" : {
+        "content_id" : null,
+        "href" : "https://facebook.com",
+        "type" : "EXTERNAL"
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ]
+}, {
+  "id" : "4f9e423d-e63a-db3f-9e80-fc5489b1ba9b",
+  "name" : "color",
+  "label" : "Color",
+  "required" : false,
+  "locked" : true,
+  "display" : "select",
+  "choices" : [ [ "brand", "Brand" ], [ "secondary", "Gray" ], [ "primaty", "Dark" ], [ "white", "White" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "display_width" : null,
+  "type" : "choice",
+  "default" : "brand"
+} ]

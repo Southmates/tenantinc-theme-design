@@ -1,0 +1,39 @@
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+{% set sizeMap = {
+  'xl': 'text-5xl lg:text-6xl xl:text-7xl',
+  'lg': 'text-4xl lg:text-5xl',
+  'md': ''
+} %}
+
+{% set fontSize = sizeMap[module.size] if module.size in sizeMap else '' %}
+
+{% set colorClass = 'text-' ~ module.color if module.color else '' %}
+{% set baseClasses = 'font-display font-bold' %}
+{% set customClasses = module.css_classes|default('') %}
+{% set horizontal_align = module.style.alignment.horizontal_align|lower if module.style.alignment else "left" %}
+{% set allClasses = customClasses ~ ' ' ~ fontSize ~ ' ' ~ baseClasses ~ ' ' ~ colorClass %}
+
+{% set highlightClass = 'white' if module.color == 'brand' else 'brand' %}
+
+{% set tag = module.tag if module.tag in ['h1', 'h2', 'h3'] else 'h2' %}
+
+{% macro render_heading_text(text_group, highlightClass) %}
+  {% for item in text_group %}
+    {% if item.highlight %}
+      <span class="text-{{ highlightClass }}">{{ item.text }}</span>
+    {% else %}
+      {{ item.text }}
+    {% endif %}
+  {% endfor %}
+{% endmacro %}
+
+{% set headingContent = render_heading_text(module.text_group, highlightClass) %}
+
+{% if tag == 'h1' %}
+  <h1 class="{{ allClasses|trim }}" style="text-align: {{horizontal_align}}">{{ headingContent }}</h1>
+{% elif tag == 'h2' %}
+  <h2 class="{{ allClasses|trim }}" style="text-align: {{horizontal_align}}">{{ headingContent }}</h2>
+{% elif tag == 'h3' %}
+  <h3 class="{{ allClasses|trim }}" style="text-align: {{horizontal_align}}">{{ headingContent }}</h3>
+{% endif %}

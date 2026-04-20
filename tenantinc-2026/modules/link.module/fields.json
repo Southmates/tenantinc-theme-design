@@ -1,0 +1,39 @@
+[ {
+  "id" : "e98f6cf9-312d-2d5f-1488-088eb3f5b993",
+  "name" : "link_label",
+  "label" : "Label",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text",
+  "default" : "Link"
+}, {
+  "id" : "b68f2418-49a1-164c-07d1-f48bc93b716b",
+  "name" : "link_field",
+  "label" : "Link",
+  "required" : false,
+  "locked" : false,
+  "supported_types" : [ "EXTERNAL", "FILE", "CONTENT", "BLOG", "EMAIL_ADDRESS", "PHONE_NUMBER", "WHATSAPP_NUMBER" ],
+  "show_advanced_rel_options" : false,
+  "display_width" : null,
+  "type" : "link",
+  "default" : {
+    "url" : {
+      "content_id" : null,
+      "href" : "https://www.hubspot.com/",
+      "type" : "EXTERNAL"
+    },
+    "open_in_new_tab" : false,
+    "no_follow" : false
+  }
+}, {
+  "id" : "1ce0acc8-1fc4-9434-b8f5-a985b3e419a5",
+  "name" : "css_classes",
+  "label" : "CSS Classes",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text"
+} ]

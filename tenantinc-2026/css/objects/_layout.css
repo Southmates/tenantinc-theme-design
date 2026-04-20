@@ -30,11 +30,7 @@
 /* Desktop layout */
 
 @media (min-width: 768px) {
-  
-  main:not(.page_editor) {
-    margin-top: 63px;
-  }
-  
+
   .row-fluid {
     flex-wrap: nowrap;
     justify-content: space-between;
@@ -45,4 +41,10 @@
       width: calc(var(--column-width-multiplier) * 1% * {{ span_num  }} - var(--column-gap) * ({{ total_columns_count - span_num }} * var(--column-width-multiplier) / 100));
     }
   {% endfor %}
+}
+
+@media (min-width: 1280px) {
+  main:not(.page_editor) {
+    margin-top: 63px;
+  }
 }

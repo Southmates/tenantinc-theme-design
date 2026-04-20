@@ -1,34 +1,83 @@
 <!--
-  templateType: "page"
   isAvailableForNewContent: false
 -->
-{# Icons #}
-{% macro icon_arrow_right(class) %}
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 {{class}}">
-  <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
-</svg>
-{% endmacro %}
+{% macro render_icon(name, class_name="") -%}
+  {%- if name == "arrow-right" -%}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 16 16"
+      fill="none"
+      class="{{ class_name }}"
+      aria-hidden="true"
+    >
+      <path
+        d="M3.333 8h9.334M8.667 3l5 5-5 5"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
 
-{% macro icon_chevron_down(class) %}
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 {{class}}">
-  <path d="m6 9 6 6 6-6"></path>
-</svg>
-{% endmacro %}
+  {%- elif name == "chevron-down" -%}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 16 16"
+      fill="none"
+      class="{{ class_name }}"
+      aria-hidden="true"
+    >
+      <path
+        d="M4 6l4 4 4-4"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
 
-{% macro icon_play(class) %}
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 {{class}}">
-  <polygon points="6 3 20 12 6 21 6 3"></polygon>
-</svg>
-{% endmacro %}
+  {%- elif name == "play" -%}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 16 16"
+      fill="none"
+      class="{{ class_name }}"
+      aria-hidden="true"
+    >
+      <path
+        d="M6 4.5v7l5.5-3.5L6 4.5z"
+        fill="currentColor"
+      />
+    </svg>
 
-{% macro icon_search(class) %}
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[18px] w-[18px] {{class}}">
-  <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
-</svg>
-{% endmacro %}
+    {%- elif name == "close-x" -%}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+      class="{{ class_name }}"
+    >
+      <path d="M18 6 6 18"></path>
+      <path d="m6 6 12 12"></path>
+    </svg>
 
-{% macro icon_x(class) %}
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 {{class}}">
-  <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
-</svg>
-{% endmacro %}
+    {%- elif name == "search" -%}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="{{ class_name }}"
+    >
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.3-4.3"></path>
+    </svg>
+  {%- endif -%}
+{%- endmacro %}

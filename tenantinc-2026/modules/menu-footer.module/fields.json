@@ -1,0 +1,131 @@
+[ {
+  "id" : "1b44065a-db96-5a75-3d6d-b036f143f755",
+  "name" : "column",
+  "label" : "Column",
+  "required" : false,
+  "locked" : true,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 1
+  },
+  "children" : [ {
+    "id" : "18c79659-ea92-b2cd-4483-bf3c2e3435a5",
+    "name" : "col_title",
+    "label" : "Column title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text",
+    "default" : "Column title"
+  }, {
+    "id" : "cca29816-170b-5d99-0025-b115d35517dc",
+    "name" : "title_link",
+    "label" : "Title link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "FILE", "CONTENT", "BLOG" ],
+    "show_advanced_rel_options" : false,
+    "display_width" : null,
+    "type" : "link",
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "href" : "https://www.tenantinc.com/",
+        "type" : "EXTERNAL"
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }, {
+    "id" : "4650cda3-ee20-3bb2-c2f3-53fb6de531e9",
+    "name" : "link_group",
+    "label" : "Link group",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 1,
+      "max" : null,
+      "sorting_label_field" : null,
+      "default" : 1
+    },
+    "children" : [ {
+      "id" : "8f24876e-df19-9bdc-1f80-bed67ee54329",
+      "name" : "link_label",
+      "label" : "Link",
+      "required" : false,
+      "locked" : false,
+      "allow_new_line" : false,
+      "display_width" : null,
+      "type" : "text",
+      "default" : "Link"
+    }, {
+      "id" : "bc060505-af20-1f14-5649-e25cd15ec661",
+      "name" : "link_field",
+      "label" : "Link",
+      "required" : false,
+      "locked" : false,
+      "supported_types" : [ "EXTERNAL", "CONTENT", "BLOG" ],
+      "show_advanced_rel_options" : false,
+      "display_width" : null,
+      "type" : "link",
+      "default" : {
+        "url" : {
+          "content_id" : null,
+          "href" : "https://www.tenantinc.com/",
+          "type" : "EXTERNAL"
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "group_occurrence_meta" : null,
+    "display_width" : null,
+    "type" : "group",
+    "default" : [ {
+      "link_label" : "Link",
+      "link_field" : {
+        "url" : {
+          "content_id" : null,
+          "href" : "https://www.tenantinc.com/",
+          "type" : "EXTERNAL"
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    } ]
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "display_width" : null,
+  "type" : "group",
+  "default" : [ {
+    "col_title" : "Column title",
+    "title_link" : {
+      "url" : {
+        "content_id" : null,
+        "href" : "https://www.tenantinc.com/",
+        "type" : "EXTERNAL"
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    },
+    "link_group" : [ {
+      "link_label" : "Link",
+      "link_field" : {
+        "url" : {
+          "content_id" : null,
+          "href" : "https://www.tenantinc.com/",
+          "type" : "EXTERNAL"
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    } ]
+  } ]
+} ]

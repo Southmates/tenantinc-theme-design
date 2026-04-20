@@ -1,0 +1,37 @@
+<!--
+  isAvailableForNewContent: false
+-->
+{% macro get_flex_alignment(alignment) %}
+  {% set map = {
+    "LEFT": "justify-start",
+    "CENTER": "justify-center",
+    "RIGHT": "justify-end"
+  } %}
+  {{ map[alignment] or "justify-start" }}
+{% endmacro %}
+
+{% macro link_attrs(link) -%}
+  {%- set href = link.url.href -%}
+
+  {%- if link.url.type == "EMAIL_ADDRESS" -%}
+    {%- set href = "mailto:" ~ href -%}
+  {%- elif link.url.type == "PHONE_NUMBER" -%}
+    {%- set href = "tel:" ~ href -%}
+  {%- elif link.url.type == "WHATSAPP_NUMBER" -%}
+    {%- set href = "https://wa.me/" ~ href|replace("+", "")|escape_url -%}
+  {%- endif -%}
+
+  {%- set rel = [] -%}
+
+  {%- if link.no_follow -%}
+    {%- do rel.append("nofollow") -%}
+  {%- endif -%}
+
+  {%- if link.open_in_new_tab -%}
+    {%- do rel.append("noopener") -%}
+  {%- endif -%}
+
+  href="{{ href }}"
+  {%- if link.open_in_new_tab %} target="_blank"{% endif -%}
+  {%- if rel|length %} rel="{{ rel|join(' ') }}"{% endif -%}
+{%- endmacro %}

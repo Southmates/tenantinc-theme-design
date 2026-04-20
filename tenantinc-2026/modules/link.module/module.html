@@ -1,0 +1,5 @@
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+<a {{ ui.link_attrs(module.link_field) }} {% if module.css_classes %}class="{{ module.css_classes }}"{% endif %}>
+  {{ module.link_label }}
+</a>

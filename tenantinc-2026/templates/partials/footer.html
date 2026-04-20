@@ -2,42 +2,42 @@
   templateType: global_partial
   label: Footer
 -->
-<footer class="footer">
-  {% dnd_area "footer"
-    label="Footer",
-    class="footer__container content-wrapper"
-  %}
-
-    {# Social follow and copyright #}
-
-    {% dnd_section %}
-      {% dnd_column %}
-        {% dnd_row %}
-          {% dnd_module path="../../modules/social-follow" %}
-            {% module_attribute "social_link" is_json=True %}
-              [
-                {"social_account": "facebook-f"},
-                {"social_account": "linkedin-in"},
-                {"social_account": "twitter"},
-                {"social_account": "instagram"}
-              ]
-            {% end_module_attribute %}
-          {% end_dnd_module %}
-        {% end_dnd_row %}
-        {% dnd_row
-          margin={
-            "top": 12,
-            "bottom": 12
-          }
-        %}
-          {% dnd_module
-            path="@hubspot/rich_text",
-            html='<div style="text-align: center; font-size: 0.7rem;"><span>© {{ year }} All rights reserved.</span></div>'
+<footer class="footer relative overflow-hidden bg-brand text-white">
+  <div class="pointer-events-none absolute inset-0 opacity-[0.12]" aria-hidden="true" style="background: radial-gradient(80% 50% at 50% -20%, rgb(255, 255, 255), transparent), radial-gradient(60% 40% at 100% 100%, rgb(255, 255, 255), transparent);">
+  </div>
+  <div class="container px-5">
+    <div class="relative pt-16 pb-8 lg:pt-20 lg:pb-10">
+      <div class="flex flex-col xl:flex-row gap-14 lg:gap-16 xl:gap-24">
+        <div class="max-w-md shrink-0">
+          <a class="inline-block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-brand" href="/">
+            <img src="{{ get_asset_url('../../images/tenant-logo-white.svg') }}" alt="Tenatn Inc." class="h-12 w-auto" />
+          </a>
+          <div class="mt-6 font-light text-base leading-relaxed text-white/50">
+          {% 
+            module "Company description"
+            path="@hubspot/text"
           %}
-          {% end_dnd_module %}
-        {% end_dnd_row %}
-      {% end_dnd_column %}
-    {% end_dnd_section %}
-
-  {% end_dnd_area %}
+          </div>
+        </div>
+        {% module "menu-footer" path="../../modules/menu-footer", label="Menu footer" %}
+      </div>
+      <div class="mt-14 flex flex-col gap-8 border-t border-white/20 pt-10 sm:flex-row sm:items-center sm:justify-between">
+        {% module "footer-phone" path="../../modules/link", label="Footer phone number" %}
+        {% module "Social networks footer"
+          path="/tenantinc-2026/modules/social-networks"
+        %}
+      </div>
+      <div class="mt-10 border-t border-white/25 pt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="font-body text-xs text-white/80 order-2 sm:order-1">© {{ year }} Tenant Inc. All rights reserved.</p>
+        <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 order-1 sm:order-2 justify-start sm:justify-end">
+          <li>
+            {% module "footer-bottom-link-1" path="../../modules/link", label="Footer bottom link" %}
+          </li>
+          <li>
+            {% module "footer-bottom-link-2" path="../../modules/link", label="Footer bottom link" %}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </footer>

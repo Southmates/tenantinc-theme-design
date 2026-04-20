@@ -1,44 +1,14 @@
-{% import "/tenantinc-2026/macros/icons.html" as macros %}
+{% import "/tenantinc-2026/macros/icons.html" as icons %}
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
 
-{% if module.styles.alignment.alignment %}
-  {% if module.styles.alignment.alignment.horizontal_align == 'LEFT' %} 
-    {% set flexClasses = "md:justify-start" %}
-  {% elif module.styles.alignment.alignment.horizontal_align == 'CENTER' %} 
-    {% set flexClasses = "md:justify-center" %}
-  {% elif module.styles.alignment.alignment.horizontal_align == 'RIGHT' %} 
-    {% set flexClasses = "md:justify-end" %}
-  {% endif %}
-{% endif %}
-
+{% set horizontal_align = module.style.alignment.horizontal_align if module.style.alignment else "LEFT" %}
+{% set flex_classes = ui.get_flex_alignment(horizontal_align)|trim %}
 
 {# Buttons #} 
 
 {% if module.buttons %}
-<div class="button-wrapper flex flex-wrap justify-center gap-4 items-center {{flexClasses}}">
+<div class="button-wrapper flex flex-wrap flex-col md:flex-row justify-center md:{{flex_classes}} gap-4 items-center">
 {% for item in module.buttons %}
-
-  {# Sets attributes used for the link field #}
-  {% set href = item.link.url.href %}
-  {% if item.link.url.type == "EMAIL_ADDRESS" %}
-    {% set href = "mailto:" + href %}
-  {% endif %}
-  {% set rel = [] %}
-  {% if item.link.no_follow %}
-    {% do rel.append("nofollow") %}
-  {% endif %}
-  {% if item.link.open_in_new_tab %}
-    {% do rel.append("noopener") %}
-  {% endif %}
-
-  {# Set icon #}
-  {% if item.icon == 'arrow-right' %}
-    {% set icon = macros.icon_arrow_right() %}
-  {% elif item.icon == 'chevron-down' %}
-    {% set icon = macros.icon_chevron_down() %}
-  {% elif item.icon == 'play' %}
-    {% set icon = macros.icon_play() %}
-  {% endif %}
-  
   {# Set css class #}
   {% if item.button_style == 'black' %}
     {% set buttonCssClass = "button-black" %}
@@ -50,12 +20,9 @@
     {% set buttonCssClass = "button-outline-white" %}
   {% endif %}
   
-  <a 
-   class="button {{buttonCssClass}} border px-8 py-3 rounded-full whitespace-nowrap shadow-sm flex inline-flex items-center justify-center text-sm font-semibold leading-normal {% if item.icon != 'none' %}gap-3{% endif %}"
-   href="{{ href|escape_url }}"
-   {% if item.link.open_in_new_tab %}target="_blank"{% endif %}
-   {% if rel %}rel="{{ rel|join(" ")|escape_attr }}"{% endif %}
-  >
+  {% set icon = icons.render_icon(item.icon) %}
+  
+  <a {{ ui.link_attrs(item.link) }} class="button {{buttonCssClass}} border px-8 py-3 rounded-full whitespace-nowrap shadow-sm flex inline-flex items-center justify-center text-sm font-semibold leading-normal {% if item.icon != 'none' %}gap-3{% endif %}">
     {{ item.button_text|escape_html }}
     {% if item.icon != 'none' %}{{icon}}{% endif %}
   </a>
