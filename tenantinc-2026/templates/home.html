@@ -2,7 +2,7 @@
   templateType: page
   isAvailableForNewContent: true
   label: Home
-  screenshotPath: ../images/template-previews/home.png
+  screenshotPath: ../images/template-previews/home-template.jpg
 -->
 {% extends "./layouts/base.html" %}
 
@@ -14,6 +14,10 @@
   label="Main section",
   class="body-container body-container--home"
 %}
+
+  {% include_dnd_partial path="../sections/hero-home.html" %}
+
+  {% include_dnd_partial path="../sections/cta.html" %}
 
 {% end_dnd_area %}
 {% endblock body %}

@@ -1,11 +1,11 @@
 {% import "/tenantinc-2026/macros/icons.html" as icons %}
 {% import "/tenantinc-2026/macros/helpers.html" as ui %}
 
-{% macro nav_link(link, label, class_name, title="") -%}
+{% macro nav_link(link, label, class_name, title) -%}
   <a
-    {{ ui.link_attrs(link) }}
-    class="{{ class_name }}"
-    {% if title %}title="{{ title }}"{% endif %}
+    {% if link %}{{ ui.link_attrs(link) }}{% endif %}
+    {% if class_name !="" %}class="{{ class_name }}"{% endif %}
+    {% if title !="" %}title="{{ title }}"{% endif %}
   >
     {{ label }}
   </a>
@@ -36,20 +36,20 @@
 {% end_require_css %}
     
 <nav id="main-nav" class="nav mt-3 xl:mt-0 border-b border-t border-gray-200 xl:border-0">
-  <ul class="navbar flex flex-col xl:flex-row xl:gap-5 list-none {% if has_mega_menu %}mega-menu{% endif %}">
+  <ul class="navbar flex flex-col xl:flex-row xl:gap-4 list-none {% if has_mega_menu %}mega-menu{% endif %}">
     {% for item in module.menu_items %}
 
       {% if item.link_type == "mega-menu" %}
         <li class="navbar__item has-mega">
           <div class="relative flex items-center justify-between gap-0">
-            {{ nav_link(item.link, item.text_label, toggled_link_classes, item.text_label) }}
+            {{ nav_link(item.link_field, item.text_label, toggled_link_classes) }}
             <button
               class="mega-dropdown__toggler menu-toggler block p-0 text-left text-md bg-transparent border-none leading-none py-2"
               type="button"
               aria-label="Toggle {{ item.text_label }} menu"
               aria-expanded="false"
             >
-              {{ icons.render_icon('chevron-down', 'toggler-arrow') }}
+              {{ icons.render_icon('chevron-down', 'toggler-arrow text-accent') }}
             </button>
           </div>
 
@@ -74,11 +74,11 @@
                           {% if link.featured %}
                             <a
                               {{ ui.link_attrs(link.link) }}
-                              class="dropdown__link--featured inline-flex items-center gap-1 text-xs font-semibold mt-1 block no-underline py-1"
+                              class="dropdown__link--featured inline-flex items-center gap-1 text-sm font-semibold mt-1 block no-underline py-1"
                               title="{{ link.title }}"
                             >
                               <span>{{ link.title }}</span>
-                              {{ icons.render_icon('arrow-right') }}
+                              {{ icons.render_icon('arrow-right', "h-4 w-4") }}
                             </a>
                           {% else %}
                             <a
@@ -102,14 +102,14 @@
       {% elif item.link_type == "dropdown-menu" %}
         <li class="navbar__item has-dropdown relative">
           <div class="relative flex items-center justify-between gap-0">
-            {{ nav_link(item.link, item.text_label, toggled_link_classes, item.text_label) }}
+            {{ nav_link(item.link_field, item.text_label, toggled_link_classes, item.text_label) }}
             <button
               class="dropdown__toggler menu-toggler block p-0 text-left text-md bg-transparent border-none leading-none py-2"
               type="button"
               aria-label="Toggle {{ item.text_label }} menu"
               aria-expanded="false"
             >
-              {{ icons.render_icon('chevron-down') }}
+              {{ icons.render_icon('chevron-down', 'h-4 w-4 text-accent') }}
             </button>
           </div>
 
@@ -132,7 +132,7 @@
 
       {% else %}
         <li class="navbar__item">
-          {{ nav_link(item.link, item.text_label, top_level_link_classes, item.text_label) }}
+          {{ nav_link(item.link_field, item.text_label, top_level_link_classes, item.text_label) }}
         </li>
       {% endif %}
 

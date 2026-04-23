@@ -42,6 +42,9 @@ Specific pieces of UI that are stylized. Typically used for global partial styli
 {% include './components/_navbar-toggler.css' %}
 {% include './components/_default-modules.css' %}
 
+/* Templates */
+{% include './templates/theme_templates_and_sections.css' %}
+
 /* Utilities
 Helper classes with ability to override anything that comes before it
 */

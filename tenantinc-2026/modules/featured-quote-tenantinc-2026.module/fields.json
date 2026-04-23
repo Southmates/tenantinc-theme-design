@@ -1,0 +1,53 @@
+[ {
+  "id" : "a1918518-4168-ef97-93bb-6acb1c24a6cf",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "dcaaa74b-ca2b-2b77-8f9f-0dacad15d182",
+    "name" : "spacing",
+    "label" : "Spacing",
+    "required" : false,
+    "locked" : false,
+    "display_width" : null,
+    "type" : "spacing",
+    "default" : { }
+  }, {
+    "id" : "a912ab63-cd8e-74cd-a10a-90acfec1e9e5",
+    "name" : "alignment",
+    "label" : "Alignment",
+    "required" : false,
+    "locked" : false,
+    "alignment_direction" : "BOTH",
+    "display_width" : null,
+    "type" : "alignment",
+    "default" : { }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "display_width" : null,
+  "type" : "group",
+  "default" : { }
+}, {
+  "id" : "8d6590f3-3ea5-4e69-289e-cff5e2537592",
+  "name" : "quote_field",
+  "label" : "Quote",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text",
+  "default" : "\"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\""
+}, {
+  "id" : "388f5ede-82b6-04b7-6cdd-dfc25234c554",
+  "name" : "author_field",
+  "label" : "Author",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text",
+  "default" : "Self-Storage Operator, Tenant Inc. Customer"
+} ]

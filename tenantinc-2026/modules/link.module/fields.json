@@ -28,12 +28,37 @@
     "no_follow" : false
   }
 }, {
+  "id" : "226547e7-4707-c2bb-a4ea-4892e277306f",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "857ac546-8881-cf12-f8a4-70080079e5b6",
+    "name" : "spacing",
+    "label" : "Spacing",
+    "required" : false,
+    "locked" : false,
+    "display_width" : null,
+    "type" : "spacing",
+    "default" : { }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "display_width" : null,
+  "type" : "group",
+  "default" : {
+    "spacing" : { }
+  }
+}, {
   "id" : "1ce0acc8-1fc4-9434-b8f5-a985b3e419a5",
-  "name" : "css_classes",
+  "name" : "custom_classes",
   "label" : "CSS Classes",
   "required" : false,
   "locked" : false,
   "allow_new_line" : false,
   "display_width" : null,
-  "type" : "text"
+  "type" : "text",
+  "default" : "inline-block"
 } ]

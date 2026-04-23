@@ -1,0 +1,18 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Programs
+  screenshotPath: ../images/template-previews/programs-template.jpg
+-->
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+{% dnd_area "dnd_area"
+  label="Main section",
+  class="body-container body-container--programs"
+%}
+
+{% include_dnd_partial path="../sections/cta-type-ii.html" %}
+
+{% end_dnd_area %}
+{% endblock body %}

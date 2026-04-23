@@ -1,0 +1,91 @@
+[ {
+  "id" : "feba4532-ccc0-c358-05b4-ae0d0db5c92b",
+  "name" : "richtext_field",
+  "label" : "Rich text",
+  "required" : false,
+  "locked" : false,
+  "display_width" : null,
+  "type" : "richtext",
+  "default" : "<p>Lorem ipsum dolor <strong>sit amet</strong></p>"
+}, {
+  "id" : "5f161eec-4ac4-cbfa-8c8c-25b008b02312",
+  "name" : "color",
+  "label" : "Text color",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "primary", "Dark" ], [ "secondary", "Gray" ], [ "brand", "Brand" ], [ "white", "White" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "display_width" : null,
+  "type" : "choice",
+  "default" : "primary"
+}, {
+  "id" : "dbda91b2-6cd4-6986-38eb-02a36434f3a0",
+  "name" : "style_visual",
+  "label" : "Hyphen color",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "bg-accent", "Brand" ], [ "bg-obsidian", "Dark" ], [ "bg-secondary", "Gray" ], [ "bg-white", "White" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "display_width" : null,
+  "type" : "choice",
+  "default" : "bg-accent"
+}, {
+  "id" : "7e8ee884-c54a-e1c6-c471-5b4abadfed41",
+  "name" : "custom_classes",
+  "label" : "CSS classes",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text"
+}, {
+  "id" : "54435d2b-6755-a38d-2948-927048b3dc59",
+  "name" : "id_module",
+  "label" : "Id",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text"
+}, {
+  "id" : "6fc41f0c-600c-7d7c-78d7-b9efdf9d0bdd",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "fdbd6bad-8f59-1210-4ab2-ecbd299d1f6b",
+    "name" : "alignment",
+    "label" : "Alignment",
+    "required" : false,
+    "locked" : false,
+    "alignment_direction" : "BOTH",
+    "display_width" : null,
+    "type" : "alignment",
+    "default" : { }
+  }, {
+    "id" : "e1ad447e-9dfa-1da6-87f4-fe68e7c88e33",
+    "name" : "spacing",
+    "label" : "Spacing",
+    "required" : false,
+    "locked" : false,
+    "display_width" : null,
+    "type" : "spacing",
+    "default" : { }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "display_width" : null,
+  "type" : "group",
+  "default" : {
+    "alignment" : { },
+    "spacing" : { }
+  }
+} ]

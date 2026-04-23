@@ -1,0 +1,100 @@
+{% import "/tenantinc-2026/macros/icons.html" as icons %}
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+{% set spacingClasses = ui.spacing_css(module.style.spacing, 'split') if module.style.spacing %}
+
+{% set style_map = {
+  'white-lg': {
+    'grid_classes': 'sm:grid-cols-2 lg:grid-cols-3',
+    'card_classes': 'p-8 lg:py-12 xl:px-10',
+    'card_inner_classes': 'items-start',
+    'card_figure_classes': 'text-3xl lg:text-5xl font-bold text-accent mb-2',
+    'card_title_classes': 'font-bold text-primary text-xl leading-tight',
+    'card_text_classes': 'text-secondary text-lg leading-relaxed',
+  },
+  'gray-sm': {
+    'grid_classes': 'sm:grid-cols-2 lg:grid-cols-5',
+    'card_classes': 'py-8 px-4',
+    'card_inner_classes': 'items-center text-center',
+    'card_figure_classes': 'text-3xl lg:text-4xl text-accent font-bold mb-2',
+    'card_title_classes': 'font-semibold text-primary leading-tight',
+    'card_subhead_classes': 'text-secondary text-xs tracking-[0.2em] uppercase mt-1',
+    'card_text_classes': 'text-secondary text-lg leading-relaxed',
+  }
+} %}
+
+{% set card_style = style_map[module.cards_style] if module.cards_style in style_map else style_map['white-lg'] %}
+{% set grid_classes = card_style.grid_classes %}
+{% set card_classes = card_style.card_classes %}
+{% set card_inner_classes = card_style.card_inner_classes %}
+{% set card_figure_classes = card_style.card_figure_classes %}
+{% set card_title_classes = card_style.card_title_classes %}
+{% set card_subhead_classes = card_style.card_subhead_classes %}
+{% set card_text_classes = card_style.card_text_classes %}
+
+{% require_css %}
+  <style>
+    {% scope_css %}
+      {% if module.cards_style == 'white-lg' %}
+        .figure-card {
+          border: 1px solid rgb(229, 231, 235);
+          background: rgb(255, 255, 255)
+        }
+    
+        .figure-card:hover {
+          background: rgb(246, 247, 248)
+        }
+    
+        .figure-card a:hover {
+          color: hsl(var(--brand));
+        }
+      
+      {% elif module.cards_style == 'gray-sm' %}
+        .figure-card {
+          border: 1px solid rgb(229, 231, 235);
+          background: rgba(249, 250, 251)
+        }
+    
+        .figure-card:hover {
+          background: rgb(255, 255, 255);
+        }
+      {% endif %}
+    {% end_scope_css %}
+  </style>
+{% end_require_css %}
+
+<div class="figure-cards-group grid gap-4 grid-cols-1 {{grid_classes}}" {% if spacingClasses %}style="{{ spacingClasses }}"{% endif %}>
+  {% for item in module.card %}
+  <div class="figure-card {{card_classes}} h-full transition-colors duration-300 rounded-xl">
+    <div class="h-full flex flex-col {{card_inner_classes }} gap-2">
+      <div>
+      {% if item.card_figure %}
+        <p class="card-figure {{card_figure_classes}}">{{item.card_figure}}</p>
+      {% endif %}
+      {% if item.card_title %}
+        <p class="card-title {{card_title_classes}}">{{item.card_title}}</p>
+      {% endif %}
+      {% if item.card_subhead %}
+        <p class="card-subhead {{card_subhead_classes}}">{{item.card_subhead}}</p>
+      {% endif %}
+      {% if item.card_text %}
+        <p class="card-text {{card_text_classes}}">{{item.card_text}}</p>
+      {% endif %}
+      </div>
+
+      {% if item.is_link %}
+        {% set link_classes = "inline-flex items-center gap-1 text-secondary font-medium text-sm hover:underline hover:text-accent transition-colors duration-200 focus:outline-none" %}
+        <div class="mt-auto pt-8 lg:pt-10 flex justify-end w-full">
+          <a 
+             class="{{link_classes}}"
+             {{ ui.link_attrs(item.card_link) }}
+          >
+            {{ item.link_text|escape_html }}
+            {{ icons.render_icon("arrow-right", "w-4 h-4") }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>

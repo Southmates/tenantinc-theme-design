@@ -3,9 +3,11 @@ button,
 .hs-button {
   cursor: pointer;
   display: inline-block;
-  text-align: center;
-  transition: all 0.15s linear;
   white-space: normal;
+}
+
+.btuton {
+  transition: all .25s
 }
 
 button:disabled,

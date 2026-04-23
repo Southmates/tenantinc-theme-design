@@ -22,21 +22,16 @@
         {% module "menu-footer" path="../../modules/menu-footer", label="Menu footer" %}
       </div>
       <div class="mt-14 flex flex-col gap-8 border-t border-white/20 pt-10 sm:flex-row sm:items-center sm:justify-between">
-        {% module "footer-phone" path="../../modules/link", label="Footer phone number" %}
+        {% module "footer-phone" path='/tenantinc-2026/modules/link-tenantic-2026', label="Footer phone number" %}
         {% module "Social networks footer"
           path="/tenantinc-2026/modules/social-networks"
         %}
       </div>
       <div class="mt-10 border-t border-white/25 pt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p class="font-body text-xs text-white/80 order-2 sm:order-1">© {{ year }} Tenant Inc. All rights reserved.</p>
-        <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 order-1 sm:order-2 justify-start sm:justify-end">
-          <li>
-            {% module "footer-bottom-link-1" path="../../modules/link", label="Footer bottom link" %}
-          </li>
-          <li>
-            {% module "footer-bottom-link-2" path="../../modules/link", label="Footer bottom link" %}
-          </li>
-        </ul>
+        <p class="font-body text-sm text-white/80 order-2 sm:order-1">© {{ year }} Tenant Inc. All rights reserved.</p>
+        <div class="order-1 sm:order-2 justify-start sm:justify-end">
+           {% module "footer-bottom-links" path='/tenantinc-2026/modules/links-group-tenantic-2026', label="Footer bottom links" %}
+        </div>
       </div>
     </div>
   </div>

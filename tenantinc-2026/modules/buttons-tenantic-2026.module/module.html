@@ -1,0 +1,33 @@
+{% import "/tenantinc-2026/macros/icons.html" as icons %}
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+{% set horizontal_align = module.style.alignment.horizontal_align if module.style.alignment else "LEFT" %}
+{% set flex_classes = ui.get_flex_alignment(horizontal_align)|trim %}
+
+{# Buttons #} 
+
+{% if module.buttons %}
+<div class="button-wrapper relative flex flex-wrap flex-col md:flex-row justify-center md:{{flex_classes}} gap-4 items-center" style="{% if module.style.spacing %}{{ ui.spacing_css(module.style.spacing) }}{% endif %}">
+{% for item in module.buttons %}
+  {# Set css class #}
+  {% if item.button_style == 'black' %}
+    {% set buttonCssClass = "button-black" %}
+  {% elif item.button_style == 'white' %}
+    {% set buttonCssClass = "button-white" %}
+  {% elif item.button_style == 'primary' %}
+    {% set buttonCssClass = "button-primary" %}
+  {% elif item.button_style == 'outline-white' %}
+    {% set buttonCssClass = "button-outline-white" %}
+  {% endif %}
+  
+  {% set icon = icons.render_icon(item.icon, "w-4 h-4") %}
+  
+  <a {{ ui.link_attrs(item.link) }} class="button {{buttonCssClass}} border px-10 py-3 rounded-full whitespace-nowrap shadow-sm flex inline-flex items-center justify-center text-sm font-semibold leading-normal {% if item.icon != 'none' %}gap-3{% endif %}">
+    {{ item.button_text|escape_html }}
+    {% if item.icon != 'none' %}{{icon}}{% endif %}
+  </a>
+{% endfor %}
+  
+</div>
+
+{% endif %}

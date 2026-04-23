@@ -1,3 +1,5 @@
+{% set body_font = theme.text.body_font.font %}
+
 /* Menu and simple menu */
 
 .hs-menu-wrapper ul {
@@ -84,3 +86,118 @@
   height: auto;
   max-width: 100%;
 }
+
+
+/* Embed field */
+
+.inpage-editor-active-field:has(> .embed), .inpage-editor-highlight-field:has(> .embed) {
+  position: inherit!important
+}
+
+
+/* Rich text */
+
+.widget-type-rich_text h1 {
+  letter-spacing: -.025em;
+  font-weight: 700;
+  font-size: 2.25rem;
+  line-height: 1.05;
+  font-family: var(--font-display);
+  margin-bottom: 2rem;
+  color: hsl(var(--primary));
+}
+
+.widget-type-rich_text h2 {
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  font-family: var(--font-display);
+  margin-bottom: 1.5rem;
+  color: hsl(var(--primary));
+}
+
+.widget-type-rich_text h3, .widget-type-rich_text h4 {
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.375;
+  font-family: var(--font-display);
+  margin-bottom: 1.5rem;
+  color: hsl(var(--primary));
+}
+
+.widget-type-rich_text h4 {
+  margin-bottom: 1rem;
+}
+
+
+.widget-type-rich_text ul, .widget-type-rich_text p {
+  margin-bottom: 1.5rem
+}
+
+.widget-type-rich_text ul {
+  list-style-type: disc;
+  margin-left: 1rem;
+}
+
+.widget-type-rich_text ul:last-child, .widget-type-rich_text p:last-child {
+  margin-bottom: 0
+}
+
+.widget-type-rich_text a {
+  color: hsl(var(--primary));
+}
+
+.widget-type-rich_text a:hover {
+  text-decoration: none;
+  color: {{ body_font.color }}
+}
+
+@media (min-width: 640px) {
+  .widget-type-rich_text h1 {
+    font-size: 3rem;
+    line-height: 1;
+  }
+  
+  .widget-type-rich_text h2 {
+    font-size: 1.5rem;
+  }
+  
+  .widget-type-rich_text h3 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .widget-type-rich_text h1 {
+    font-size: 3rem;
+  }
+  
+  .widget-type-rich_text h2 {
+    font-size: 2rem;
+  }
+  
+  .widget-type-rich_text h3 {
+    font-size: 1.75rem;
+  }
+  
+  .widget-type-rich_text h4 {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .widget-type-rich_text h1 {
+    font-size: 3.75rem;
+  }
+  
+  .widget-type-rich_text h2 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .widget-type-rich_text h2 {
+    font-size: 3rem;
+  }
+} 
+

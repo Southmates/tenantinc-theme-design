@@ -1,0 +1,49 @@
+[ {
+  "id" : "2f3d58c8-5df2-e9f3-2648-0155809ab2c0",
+  "name" : "embed_field",
+  "label" : "Embed",
+  "required" : false,
+  "locked" : false,
+  "supported_source_types" : [ "html" ],
+  "supported_oembed_types" : [ "photo", "video", "link", "rich" ],
+  "resizable" : true,
+  "show_preview" : true,
+  "supported_media_bridge_providers" : [ ],
+  "display_width" : null,
+  "type" : "embed",
+  "default" : {
+    "source_type" : "html",
+    "embed_html" : "<div>Paste the html code here...</div>"
+  }
+}, {
+  "id" : "cce52c90-0009-1325-1cfc-54060e64ffb5",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "0599b28c-d38f-082e-8a50-ff83857e0706",
+    "name" : "spacing",
+    "label" : "Spacing",
+    "required" : false,
+    "locked" : false,
+    "display_width" : null,
+    "type" : "spacing",
+    "default" : { }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "display_width" : null,
+  "type" : "group",
+  "default" : { }
+}, {
+  "id" : "c704308b-bac3-5604-4930-efa15c714a48",
+  "name" : "custom_css_class",
+  "label" : "Custom css class",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text"
+} ]

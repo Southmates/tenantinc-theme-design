@@ -19,7 +19,26 @@
     "allow_new_line" : false,
     "display_width" : null,
     "type" : "text",
-    "default" : "Resources"
+    "default" : "Link"
+  }, {
+    "id" : "8a53c052-a4a7-582f-7304-1f70bd47f24a",
+    "name" : "link_field",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT" ],
+    "show_advanced_rel_options" : false,
+    "display_width" : null,
+    "type" : "link",
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "href" : "https://www.tenantinc.com/",
+        "type" : "EXTERNAL"
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
   }, {
     "id" : "ab3a4835-8bf6-e60c-c0fe-030540e6e126",
     "name" : "link_type",
@@ -32,34 +51,8 @@
     "reordering_enabled" : true,
     "preset" : null,
     "display_width" : null,
-    "type" : "choice"
-  }, {
-    "id" : "8a53c052-a4a7-582f-7304-1f70bd47f24a",
-    "name" : "link",
-    "label" : "Link",
-    "required" : false,
-    "locked" : false,
-    "visibility" : {
-      "controlling_field" : null,
-      "controlling_field_path" : "menu_items.link_type",
-      "controlling_value_regex" : "regular",
-      "property" : null,
-      "operator" : "EQUAL",
-      "access" : null
-    },
-    "supported_types" : [ "EXTERNAL", "CONTENT" ],
-    "show_advanced_rel_options" : false,
-    "display_width" : null,
-    "type" : "link",
-    "default" : {
-      "url" : {
-        "content_id" : null,
-        "href" : "",
-        "type" : "CONTENT"
-      },
-      "open_in_new_tab" : false,
-      "no_follow" : false
-    }
+    "type" : "choice",
+    "default" : "regular"
   }, {
     "id" : "c783dac7-5136-8b29-3f8f-89bef6e592c5",
     "name" : "dropdown_link",
@@ -88,7 +81,8 @@
       "locked" : false,
       "allow_new_line" : false,
       "display_width" : null,
-      "type" : "text"
+      "type" : "text",
+      "default" : "Dropdown link"
     }, {
       "id" : "a82ba810-959a-f95c-009c-ad4e6b8992bb",
       "name" : "link",
@@ -102,8 +96,8 @@
       "default" : {
         "url" : {
           "content_id" : null,
-          "href" : "",
-          "type" : "CONTENT"
+          "href" : "https://www.tenantinc.com/",
+          "type" : "EXTERNAL"
         },
         "open_in_new_tab" : false,
         "no_follow" : false
@@ -115,11 +109,12 @@
     "display_width" : null,
     "type" : "group",
     "default" : [ {
+      "text_label" : "Dropdown link",
       "link" : {
         "url" : {
           "content_id" : null,
-          "href" : "",
-          "type" : "CONTENT"
+          "href" : "https://www.tenantinc.com/",
+          "type" : "EXTERNAL"
         },
         "open_in_new_tab" : false,
         "no_follow" : false
@@ -167,8 +162,8 @@
       "type" : "link",
       "default" : {
         "url" : {
-          "content_id" : null,
-          "href" : "",
+          "content_id" : 135493409149,
+          "href" : null,
           "type" : "CONTENT"
         },
         "open_in_new_tab" : false,
@@ -208,8 +203,8 @@
         "type" : "link",
         "default" : {
           "url" : {
-            "content_id" : null,
-            "href" : "",
+            "content_id" : 135493409149,
+            "href" : null,
             "type" : "CONTENT"
           },
           "open_in_new_tab" : false,
@@ -236,8 +231,8 @@
         "title" : "Item name",
         "link" : {
           "url" : {
-            "content_id" : null,
-            "href" : "",
+            "content_id" : 135493409149,
+            "href" : null,
             "type" : "CONTENT"
           },
           "open_in_new_tab" : false,
@@ -255,8 +250,8 @@
       "column_title" : "Column title",
       "column_link" : {
         "url" : {
-          "content_id" : null,
-          "href" : "",
+          "content_id" : 135493409149,
+          "href" : null,
           "type" : "CONTENT"
         },
         "open_in_new_tab" : false,
@@ -266,8 +261,8 @@
         "title" : "Item name",
         "link" : {
           "url" : {
-            "content_id" : null,
-            "href" : "",
+            "content_id" : 135493409149,
+            "href" : null,
             "type" : "CONTENT"
           },
           "open_in_new_tab" : false,
@@ -283,22 +278,35 @@
   "display_width" : null,
   "type" : "group",
   "default" : [ {
-    "text_label" : "Resources",
+    "text_label" : "Link",
     "link" : {
       "url" : {
         "content_id" : null,
-        "href" : "",
-        "type" : "CONTENT"
+        "href" : "https://www.tenantinc.com/",
+        "type" : "EXTERNAL"
       },
       "open_in_new_tab" : false,
       "no_follow" : false
     },
+    "link_type" : "regular",
+    "dropdown_link" : [ {
+      "text_label" : "Dropdown link",
+      "link" : {
+        "url" : {
+          "content_id" : null,
+          "href" : "https://www.tenantinc.com/",
+          "type" : "EXTERNAL"
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    } ],
     "mega_menu_columns" : [ {
       "column_title" : "Column title",
       "column_link" : {
         "url" : {
-          "content_id" : null,
-          "href" : "",
+          "content_id" : 135493409149,
+          "href" : null,
           "type" : "CONTENT"
         },
         "open_in_new_tab" : false,
@@ -308,37 +316,15 @@
         "title" : "Item name",
         "link" : {
           "url" : {
-            "content_id" : null,
-            "href" : "",
+            "content_id" : 135493409149,
+            "href" : null,
             "type" : "CONTENT"
           },
           "open_in_new_tab" : false,
           "no_follow" : false
         },
         "featured" : false
-      } ],
-      "link_dropdown" : [ {
-        "link" : {
-          "url" : {
-            "content_id" : null,
-            "href" : "",
-            "type" : "CONTENT"
-          },
-          "open_in_new_tab" : false,
-          "no_follow" : false
-        }
       } ]
-    } ],
-    "link_dropdown" : [ {
-      "link" : {
-        "url" : {
-          "content_id" : null,
-          "href" : "",
-          "type" : "CONTENT"
-        },
-        "open_in_new_tab" : false,
-        "no_follow" : false
-      }
     } ]
   } ]
 } ]

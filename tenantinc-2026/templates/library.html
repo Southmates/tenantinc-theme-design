@@ -1,0 +1,16 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Library
+  screenshotPath: ../images/template-previews/library-template.jpg
+-->
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+{% dnd_area "dnd_area"
+  label="Main section",
+  class="body-container body-container--library"
+%}
+
+{% end_dnd_area %}
+{% endblock body %}

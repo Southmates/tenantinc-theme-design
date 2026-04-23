@@ -1,0 +1,251 @@
+<!--
+    templateType: section
+    label: Figure Gray Cards and Featured Quote (Tenant Inc 2026)
+    isAvailableForNewContent: true
+    screenshotPath: ../images/section-previews/section-figure-gray-cards-and-quote.jpg
+    description: "Figure Cards (gray) and Featured Quote"
+-->
+
+{% dnd_section
+  class="section-figure-gray-cards with-feat-quote relative",
+  max_width={{ context.max_width or 1340 }},
+  padding={
+    "default" : {
+      "bottom" : "112px",
+      "top" : "112px",
+      "left" : "20px",
+      "right" : "20px",
+    },
+  },
+  full_width=false
+%}
+  {% dnd_column
+    offset=0,
+    width=12
+  %}
+    {% dnd_row %}
+      {% dnd_column
+        offset=0,
+        width=12
+      %}
+        {% dnd_row %}
+          {% dnd_module
+            path="/tenantinc-2026/modules/lead-text-tenantic-2026",
+            offset=0,
+            width=12,
+            color="primary",
+            text="Results",
+            style={
+              "alignment" : {
+                "horizontal_align" : "CENTER"
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+        {% dnd_row %}
+          {% dnd_module
+            path="/tenantinc-2026/modules/title-tenantic-2026",
+            offset=0,
+            width=12,
+            size="lg",
+            tag_field="h2",
+            text_group=[ {
+              "highlight" : false,
+              "text" : "Real Operator"
+            }, {
+              "highlight" : true,
+              "text" : "Results"
+            } ],
+            style={
+              "alignment" : {
+                "horizontal_align" : "CENTER"
+              },
+              "spacing" : {
+                "margin" : {
+                  "bottom" : {
+                    "units" : "px",
+                    "value" : 32
+                  },
+                  "top" : { }
+                }
+              }
+            },
+            custom_classes="max-w-md mx-auto"
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+        {% dnd_row %}
+          {% dnd_module
+            path="@hubspot/rich_text",
+            offset=0,
+            width=12
+          %}
+            {% module_attribute "html" %}
+              <h4 style="text-align: center;">Documented Results from Live Campaigns</h4>
+              <p style="text-align: center; font-size: 18px;"><span style="font-size: 20px;">The results below come from operators currently running marketing programs on the Tenant Inc. platform.</span></p>
+            {% end_module_attribute %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_row %}
+    {% dnd_row %}
+      {% dnd_column
+        offset=0,
+        width=12
+      %}
+        {% dnd_row %}
+          {% dnd_module
+            path="/tenantinc-2026/modules/figure-cards-tenantinc-2026",
+            offset=0,
+            width=12,
+            card=[ {
+              "card_figure" : "+511%",
+              "card_link" : {
+                "no_follow" : false,
+                "open_in_new_tab" : false,
+                "url" : {
+                  "content_id" : 135493409149,
+                  "type" : "CONTENT"
+                }
+              },
+              "card_subhead" : "Year-over-year",
+              "card_title" : "Website Revenue Growth",
+              "is_link" : false,
+              "link_text" : "Read full case study"
+            }, {
+              "card_figure" : "+61%",
+              "card_link" : {
+                "no_follow" : false,
+                "open_in_new_tab" : false,
+                "url" : {
+                  "content_id" : 135493409149,
+                  "type" : "CONTENT"
+                }
+              },
+              "card_subhead" : "12-month period",
+              "card_title" : "Organic Traffic Growth",
+              "is_link" : false,
+              "link_text" : "Read full case study"
+            }, {
+              "card_figure" : "+49%",
+              "card_link" : {
+                "no_follow" : false,
+                "open_in_new_tab" : false,
+                "url" : {
+                  "content_id" : 135493409149,
+                  "type" : "CONTENT"
+                }
+              },
+              "card_subhead" : "In 90 days",
+              "card_title" : "Traffic Growth",
+              "is_link" : false,
+              "link_text" : "Read full case study"
+            }, {
+              "card_figure" : "+25%",
+              "card_link" : {
+                "no_follow" : false,
+                "open_in_new_tab" : false,
+                "url" : {
+                  "content_id" : 135493409149,
+                  "type" : "CONTENT"
+                }
+              },
+              "card_subhead" : "Attributed to SEO",
+              "card_title" : "Online Rental Growth",
+              "is_link" : false,
+              "link_text" : "Read full case study"
+            }, {
+              "card_figure" : "94%",
+              "card_link" : {
+                "no_follow" : false,
+                "open_in_new_tab" : false,
+                "url" : {
+                  "content_id" : 135493409149,
+                  "type" : "CONTENT"
+                }
+              },
+              "card_subhead" : "Sustained rate",
+              "card_title" : "Occupancy via PPC",
+              "is_link" : false,
+              "link_text" : "Read full case study"
+            } ],
+            cards_style="gray-sm",
+            style={
+              "spacing" : {
+                "margin" : {
+                  "bottom" : { },
+                  "top" : {
+                    "units" : "px",
+                    "value" : 64
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_row %}
+    {% dnd_row %}
+      {% dnd_column
+        offset=0,
+        width=12
+      %}
+        {% dnd_row %}
+          {% dnd_module
+            path="/tenantinc-2026/modules/featured-quote-tenantinc-2026",
+            offset=0,
+            width=12,
+            style={
+              "alignment" : {
+                "horizontal_align" : "CENTER"
+              },
+              "spacing" : {
+                "margin" : {
+                  "bottom" : { },
+                  "top" : {
+                    "units" : "px",
+                    "value" : 64
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_row %}
+    {% dnd_row %}
+      {% dnd_column
+        offset=0,
+        width=12
+      %}
+        {% dnd_row %}
+          {% dnd_module
+            path="/tenantinc-2026/modules/button-tenantic-2026",
+            offset=0,
+            width=12,
+            button_style="black",
+            button_text="Check out  more industry wins",
+            style={
+              "alignment" : {
+                "horizontal_align" : "CENTER"
+              },
+              "spacing" : {
+                "margin" : {
+                  "bottom" : { },
+                  "top" : {
+                    "units" : "px",
+                    "value" : 64
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

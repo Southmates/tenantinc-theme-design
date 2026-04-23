@@ -11,9 +11,9 @@
 {% set horizontal_align = module.style.alignment.horizontal_align if module.style.alignment else "LEFT" %}
 {% set flex_classes = ui.get_flex_alignment(horizontal_align)|trim %}
 {% set pill_background = get_color_background(module.color)|trim %}
-{% set cssClasses = module.css_classes|default('') %}
+{% set cssClasses = module.custom_classes|default('') %}
 
-<div {% if module.id_module %}id="{{ module.id_module }}"{% endif %} class="flex {{ flex_classes }} {{cssClasses}}">
+<div {% if module.id_module %}id="{{ module.id_module }}"{% endif %} class="relative flex {{ flex_classes }} {{cssClasses}}" style="{% if module.style.spacing %}{{ ui.spacing_css(module.style.spacing) }}{% endif %}">
   {% if module.style_visual == "pill" %}
     <div
       class="inline-flex rounded-full {{ module.margin_bottom }}"

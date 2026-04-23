@@ -1,0 +1,13 @@
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+{% if module.link_group %}
+<ul class="flex {{module.group_alignment}} gap-{{module.group_gap}} {% if module.custom_classes %}{{module.custom_classes}}{% endif %}" {% if module.style.spacing %}style="{{ ui.spacing_css(module.style.spacing) }}"{% endif %}>
+  {% for item in module.link_group %}
+  <li>
+    <a {{ ui.link_attrs(item.link_field) }} {% if item.item_classes %}class="{{item.item_classes }}"{% endif %} title="{{ item.link_label }}">
+    {{ item.link_label }}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}

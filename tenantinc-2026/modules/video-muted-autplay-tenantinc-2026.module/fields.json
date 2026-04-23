@@ -1,0 +1,74 @@
+[ {
+  "picker" : "video",
+  "id" : "95850150-6845-e8a5-02fa-e4fedf534eac",
+  "name" : "file_field",
+  "label" : "Video",
+  "required" : false,
+  "locked" : false,
+  "display_width" : null,
+  "type" : "file"
+}, {
+  "id" : "db2b242d-e5d1-135f-2208-8988ee803240",
+  "name" : "poster_image",
+  "label" : "Poster Image",
+  "inline_help_text" : "We display an image while the video finishes loading. Ideally, it should coincide with the first frame of the video.",
+  "required" : false,
+  "locked" : false,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "display_width" : null,
+  "type" : "image",
+  "default" : {
+    "size_type" : "auto",
+    "src" : "https://4863644.fs1.hubspotusercontent-na1.net/hubfs/4863644/tenantinc-2026-theme/poster-video-sample.jpg",
+    "alt" : "poster-video-sample",
+    "loading" : "lazy",
+    "width" : 672,
+    "height" : 378,
+    "max_width" : 672,
+    "max_height" : 378
+  }
+}, {
+  "id" : "aaba4db7-df01-90b3-c7a9-090faede42f0",
+  "name" : "is_autoplay",
+  "label" : "Autoplay",
+  "required" : false,
+  "locked" : false,
+  "display" : "toggle",
+  "display_width" : null,
+  "type" : "boolean",
+  "default" : true
+}, {
+  "id" : "dc1d17ce-8e4f-3652-9dd3-003975164b9d",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "ef4c0574-d6b6-7d91-f717-1eb9c7f884e2",
+    "name" : "spacing",
+    "label" : "Spacing",
+    "required" : false,
+    "locked" : false,
+    "display_width" : null,
+    "type" : "spacing",
+    "default" : { }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "display_width" : null,
+  "type" : "group",
+  "default" : { }
+}, {
+  "id" : "84d45c79-c4e1-64b8-9e63-d8b0b6505dbd",
+  "name" : "is_loop",
+  "label" : "Loop",
+  "required" : false,
+  "locked" : false,
+  "display" : "toggle",
+  "display_width" : null,
+  "type" : "boolean",
+  "default" : true
+} ]

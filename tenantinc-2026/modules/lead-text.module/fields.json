@@ -52,7 +52,7 @@
   "default" : "mb-6"
 }, {
   "id" : "7e8ee884-c54a-e1c6-c471-5b4abadfed41",
-  "name" : "css_classes",
+  "name" : "custom_classes",
   "label" : "CSS classes",
   "required" : false,
   "locked" : false,
@@ -84,11 +84,23 @@
     "display_width" : null,
     "type" : "alignment",
     "default" : { }
+  }, {
+    "id" : "e1ad447e-9dfa-1da6-87f4-fe68e7c88e33",
+    "name" : "spacing",
+    "label" : "Spacing",
+    "required" : false,
+    "locked" : false,
+    "display_width" : null,
+    "type" : "spacing",
+    "default" : { }
   } ],
   "tab" : "STYLE",
   "expanded" : false,
   "group_occurrence_meta" : null,
   "display_width" : null,
   "type" : "group",
-  "default" : { }
+  "default" : {
+    "alignment" : { },
+    "spacing" : { }
+  }
 } ]

@@ -1,0 +1,85 @@
+{% import "/tenantinc-2026/macros/icons.html" as icons %}
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+{% set spacingClasses = ui.spacing_css(module.style.spacing, 'split') if module.style.spacing %}
+
+{% require_css %}
+  <style>
+    .floating-image {
+      right: 1rem;
+      bottom: -5rem;
+      z-index: 0;
+      width: 45%;
+      max-width: 280px;
+    }
+  </style>
+{% end_require_css %}
+
+<div class="colored-cards-group grid grid-cols-1 lg:grid-cols-2 gap-4 mx-auto" style="max-width: 1180px; {% if spacingClasses %}{{ spacingClasses }}{% endif %}">
+{% for item in module.card %}
+  <div class="colored-card p-10 lg:p-14 rounded-xl bg-{{ item.color_styles.bg_color }} shadow-xl relative">
+    <div class="flex flex-col gap-3">
+      {% if item.card_icon.src %}
+      <div class="card-icon mb-2">
+        <img 
+          src="{{item.card_icon.src}}" 
+          loading="{{item.card_icon.loading}}" 
+          alt="{{item.card_icon.alt}}" 
+          class="w-12 h-12 aspect-square"
+        />
+      </div>
+      {% endif %}
+      {% if item.card_lead_text %}
+        <p class="card-lead-text text-{{ item.color_styles.lead_text_color}} text-xs tracking-widest uppercase">
+          {{item.card_lead_text}}
+        </p>
+      {% endif %}
+      {% if item.card_title %}
+        <h3 class="card-title text-2xl font-bold text-{{ item.color_styles.title_color}}">
+          {{item.card_title}}
+        </h3>
+      {% endif %}
+              
+      {% if item.floating_image.src %}
+      <img 
+        src="{{item.floating_image.src}}" 
+        alt="" 
+        class="floating-image absolute hidden lg:block"
+      />
+      {% endif %}
+
+      <div class="relative">
+        {% if item.richtext_field %}
+          <div class="card-text widget-type-rich_text text-secondary text-lg leading-relaxed text-{{ item.color_styles.text_color}}">
+            {{item.richtext_field}}
+          </div>
+        {% endif %}
+
+        {% if item.is_link %}
+          {% set icon = icons.render_icon("arrow-right", "w-4 h-4") %}
+          {# Set button properties #}
+          {% if item.button_style == 'black' %}
+            {% set buttonCssClass = "button-black" %}
+          {% elif item.button_style == 'white' %}
+            {% set buttonCssClass = "button-white" %}
+          {% elif item.button_style == 'primary' %}
+            {% set buttonCssClass = "button-primary" %}
+          {% elif item.button_style == 'outline-white' %}
+            {% set buttonCssClass = "button-outline-white" %}
+          {% endif %}
+          <div class="mt-6">
+            <a 
+               class="button {{buttonCssClass}} border px-10 py-3 rounded-full whitespace-nowrap shadow-sm flex inline-flex items-center justify-center text-sm font-semibold leading-normal gap-3"
+               {{ ui.link_attrs(item.card_link) }}
+               title="{{ item.link_text|escape_html }}"
+            >
+              {{ item.link_text|escape_html }}
+              {{ icon }}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>

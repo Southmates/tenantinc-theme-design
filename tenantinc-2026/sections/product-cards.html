@@ -1,0 +1,234 @@
+<!--
+    templateType: section
+    label: Product cards (Tenant Inc 2026)
+    isAvailableForNewContent: true
+    screenshotPath: ../images/section-previews/section-product-cards.jpg
+    description: "Product cards"
+-->
+{% dnd_section
+  class="product-cards relative",
+  max_width={{ context.max_width or 1340 }},
+  padding={
+    "default" : {
+      "bottom" : "112px",
+      "top" : "112px",
+      "left" : "20px",
+      "right" : "20px",
+    },
+  },
+  full_width=false
+%}
+  {% dnd_column
+    offset=0,
+    width=12
+  %}
+    {% dnd_row %}
+      {% dnd_column
+        offset=0,
+        width=8
+      %}
+        {% dnd_row %}
+          {% dnd_module
+            path="/tenantinc-2026/modules/lead-text-tenantic-2026",
+            offset=0,
+            width=12,
+            color="secondary"
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+        {% dnd_row %}
+          {% dnd_module
+            path="/tenantinc-2026/modules/title-tenantic-2026",
+            offset=0,
+            width=12,
+            size="lg",
+            style={
+              "spacing" : {
+                "margin" : {
+                  "bottom" : {
+                    "units" : "px",
+                    "value" : 20
+                  }
+                }
+              }
+            },
+            tag_field="h2",
+            text_group=[ {
+              "highlight" : false,
+              "text" : "Every Unit in Unity."
+            } ]
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+        {% dnd_row %}
+          {% dnd_module
+            path="@hubspot/rich_text",
+            offset=0,
+            width=12
+          %}
+            {% module_attribute "html" %}
+              <p>Tenant Inc.’s three integrated engines power every stage of a self-storage operation — from acquisition to operations and data intelligence — in one connected platform designed to minimize manual work and maximize revenue performance.</p>
+            {% end_module_attribute %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+      {% dnd_column
+        offset=8,
+        width=4
+      %}
+
+      {% end_dnd_column %}
+    {% end_dnd_row %}
+    {% dnd_row %}
+      {% dnd_column
+        offset=0,
+        width=12
+      %}
+        {% dnd_row %}
+          {% dnd_module
+            path="/tenantinc-2026/modules/product-cards-tenantinc-2026",
+            offset=0,
+            width=12,
+            card=[ {
+              "bottom_image" : {
+                "alt" : "product-card-bottom-hummingbird",
+                "height" : 293,
+                "loading" : "lazy",
+                "max_height" : 293,
+                "max_width" : 380,
+                "size_type" : "auto",
+                "src" : "https://4863644.fs1.hubspotusercontent-na1.net/hubfs/4863644/tenantinc-2026-theme/product-card-bottom-hummingbird.jpg",
+                "width" : 380
+              },
+              "figure" : "+30%",
+              "figure_description" : "Conversions",
+              "link_field" : {
+                "no_follow" : false,
+                "open_in_new_tab" : false,
+                "url" : {
+                  "href" : "https://www.tenantinc.com/",
+                  "type" : "EXTERNAL"
+                }
+              },
+              "link_text" : "Learn more",
+              "text" : "<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Neque incidunt voluptatibus veniam nam sapiente.</p>",
+              "title" : "Lorem ipsum dolor sit amet, consectetur adipisicing elit. ",
+              "top_image" : {
+                "alt" : "product-logo-Hummigird",
+                "height" : 55,
+                "max_height" : 55,
+                "max_width" : 298,
+                "src" : "https://4863644.fs1.hubspotusercontent-na1.net/hubfs/4863644/tenantinc-2026-theme/product-logo-Hummigird.svg",
+                "width" : 298
+              }
+            }, {
+              "bottom_image" : {
+                "alt" : "product-card-bottom-mariposa",
+                "height" : 423,
+                "loading" : "lazy",
+                "max_height" : 423,
+                "max_width" : 374,
+                "size_type" : "auto",
+                "src" : "https://4863644.fs1.hubspotusercontent-na1.net/hubfs/4863644/tenantinc-2026-theme/product-card-bottom-mariposa.jpg",
+                "width" : 374
+              },
+              "figure" : "+30%",
+              "figure_description" : "Conversions",
+              "link_field" : {
+                "no_follow" : false,
+                "open_in_new_tab" : false,
+                "url" : {
+                  "href" : "https://www.tenantinc.com/",
+                  "type" : "EXTERNAL"
+                }
+              },
+              "link_text" : "Learn more",
+              "text" : "<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Neque incidunt voluptatibus veniam nam sapiente.</p>",
+              "title" : "Lorem ipsum dolor sit amet, consectetur adipisicing elit. ",
+              "top_image" : {
+                "alt" : "product-logo-Mariposa",
+                "height" : 60,
+                "loading" : "lazy",
+                "max_height" : 60,
+                "max_width" : 274,
+                "size_type" : "auto",
+                "src" : "https://4863644.fs1.hubspotusercontent-na1.net/hubfs/4863644/tenantinc-2026-theme/product-logo-Mariposa.svg",
+                "width" : 274
+              }
+            }, {
+              "bottom_image" : {
+                "alt" : "product-card-bottom-nectar",
+                "height" : 562,
+                "loading" : "lazy",
+                "max_height" : 562,
+                "max_width" : 382,
+                "size_type" : "auto",
+                "src" : "https://4863644.fs1.hubspotusercontent-na1.net/hubfs/4863644/tenantinc-2026-theme/product-card-bottom-nectar.jpg",
+                "width" : 382
+              },
+              "figure" : "+30%",
+              "figure_description" : "Conversions",
+              "link_field" : {
+                "no_follow" : false,
+                "open_in_new_tab" : false,
+                "url" : {
+                  "href" : "https://www.tenantinc.com/",
+                  "type" : "EXTERNAL"
+                }
+              },
+              "link_text" : "Learn more",
+              "text" : "<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Neque incidunt voluptatibus veniam nam sapiente.</p>",
+              "title" : "Lorem ipsum dolor sit amet, consectetur adipisicing elit. ",
+              "top_image" : {
+                "alt" : "product-logo-Nectar",
+                "height" : 60,
+                "loading" : "lazy",
+                "max_height" : 60,
+                "max_width" : 195,
+                "size_type" : "auto",
+                "src" : "https://4863644.fs1.hubspotusercontent-na1.net/hubfs/4863644/tenantinc-2026-theme/product-logo-Nectar.svg",
+                "width" : 195
+              }
+            } ],
+            style={
+              "spacing" : {
+                "margin" : {
+                  "bottom" : { },
+                  "top" : {
+                    "units" : "px",
+                    "value" : 48
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+        {% dnd_row %}
+          {% dnd_module
+            path="/tenantinc-2026/modules/button-tenantic-2026",
+            offset=0,
+            width=12,
+            button_style="black",
+            button_text="Book a demo",
+            style={
+              "alignment" : {
+                "horizontal_align" : "CENTER"
+              },
+              "spacing" : {
+                "margin" : {
+                  "bottom" : { },
+                  "top" : {
+                    "units" : "px",
+                    "value" : 64
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

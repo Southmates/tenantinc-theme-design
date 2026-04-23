@@ -1,0 +1,18 @@
+[ {
+  "id" : "2f3d58c8-5df2-e9f3-2648-0155809ab2c0",
+  "name" : "embed_field",
+  "label" : "Embed",
+  "required" : false,
+  "locked" : false,
+  "supported_source_types" : [ "html" ],
+  "supported_oembed_types" : [ "photo", "video", "link", "rich" ],
+  "resizable" : true,
+  "show_preview" : true,
+  "supported_media_bridge_providers" : [ ],
+  "display_width" : null,
+  "type" : "embed",
+  "default" : {
+    "source_type" : "html",
+    "embed_html" : "<div>Paste the html code here...</div>"
+  }
+} ]

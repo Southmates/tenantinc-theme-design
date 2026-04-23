@@ -1,0 +1,103 @@
+<!--
+    templateType: section
+    label: Architecture (Tenant Inc 2026)
+    isAvailableForNewContent: true
+    screenshotPath: ../images/section-previews/section-architecture.jpg
+    description: "Architecture"
+-->
+{% dnd_section
+  class='section-architecture with-embed-html relative',
+  max_width={{ context.max_width or 1340 }},
+  background_image={
+    "background_position" : "TOP_RIGHT",
+    "background_size" : "auto",
+    "image_url" : "https://4863644.fs1.hubspotusercontent-na1.net/hubfs/4863644/tenantinc-2026-theme/bg-architecture.svg"
+  },
+  padding={
+    "default" : {
+      "bottom" : "96px",
+      "top" : "128px"
+    }
+  }
+%}
+  {% dnd_column
+    offset=0,
+    width=12
+  %}
+    {% dnd_row %}
+      {% dnd_module
+        path="/tenantinc-2026/modules/lead-text-tenantic-2026",
+        offset=0,
+        width=12,
+        color="secondary",
+        style={
+          "alignment" : {
+            "horizontal_align" : "CENTER"
+          }
+        },
+        text="Architecture"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+    {% dnd_row %}
+      {% dnd_module
+        path="/tenantinc-2026/modules/title-tenantic-2026",
+        offset=0,
+        width=12,
+        custom_classes="max-w-2xl mx-auto",
+        size="lg",
+        style={
+          "alignment" : {
+            "horizontal_align" : "CENTER"
+          },
+          "spacing" : {
+            "margin" : {
+              "bottom" : {
+                "units" : "px",
+                "value" : 64
+              },
+              "top" : {
+                "units" : "px"
+              }
+            }
+          }
+        },
+        tag_field="h2",
+        text_group=[ {
+          "highlight" : false,
+          "text" : "One Platform."
+        }, {
+          "highlight" : true,
+          "text" : "Every Outcome."
+        } ]
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+    {% dnd_row %}
+      {% dnd_module
+        path="/tenantinc-2026/modules/embed-tenantic-2026",
+        offset=0,
+        width=12,
+        embed_field={
+          "embed_html" : "<div class=\"flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-4\"><div class=\"flex flex-col gap-3 w-full lg:w-96\"><div class=\"border border-gray-300 bg-white p-4 rounded-xl\" style=\"opacity: 1; transform: none;\"><p class=\"font-body text-primary font-bold text-xl\">Mariposa</p><p class=\"font-body text-secondary text-base mt-1\">Acquisition &amp; Conversions</p></div><div class=\"border border-gray-300 bg-white p-4 rounded-xl\" style=\"opacity: 1; transform: none;\"><p class=\"font-body text-primary font-bold text-xl\">Hummingbird</p><p class=\"font-body text-secondary text-base mt-1\">Operations &amp; Billing</p></div><div class=\"border border-gray-300 bg-white p-4 rounded-xl\" style=\"opacity: 1; transform: none;\"><p class=\"font-body text-primary font-bold text-xl\">Nectar</p><p class=\"font-body text-secondary text-base mt-1\">Intelligence &amp; Integrations</p></div></div><div class=\"hidden lg:flex items-center\"><div class=\"w-12 h-px bg-accent\"></div><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right h-4 w-4 text-accent -ml-1\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></div><div class=\"w-full lg:w-64 bg-primary p-8 text-center border-2 border-white/20 rounded-xl\" style=\"opacity: 1; transform: none;\"><p class=\"font-body text-white/75 text-sm mt-1\">Unified Platform</p></div><div class=\"hidden lg:flex items-center\"><div class=\"w-12 h-px bg-accent\"></div><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right h-4 w-4 text-accent -ml-1\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></div><div class=\"flex flex-col gap-3 w-full lg:w-96\"><div class=\"border border-accent/50 bg-white p-4 rounded-xl\" style=\"opacity: 1; transform: none;\"><p class=\"font-body text-accent font-bold text-xl\">Revenue</p><p class=\"font-body text-primary/80 text-base mt-1\">More rentals, higher rates</p></div><div class=\"border border-accent/50 bg-white p-4 rounded-xl\" style=\"opacity: 1; transform: none;\"><p class=\"font-body text-accent font-bold text-xl\">Cost Reduction</p><p class=\"font-body text-primary/80 text-base mt-1\">Automation at every layer</p></div><div class=\"border border-accent/50 bg-white p-4 rounded-xl\" style=\"opacity: 1; transform: none;\"><p class=\"font-body text-accent font-bold text-xl\">Scale</p><p class=\"font-body text-primary/80 text-base mt-1\">Grow without adding headcount</p></div></div></div>",
+          "source_type" : "html"
+        },
+        style={
+          "spacing" : {
+            "margin" : {
+              "bottom" : {
+                "units" : "px",
+                "value" : 32
+              },
+              "top" : {
+                "units" : "px",
+                "value" : 24
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

@@ -1,0 +1,8 @@
+<div class="image-with-embed-code relative">
+  {% if module.image.src %}
+    <img src="{{module.image.src}}" loading="{{module.image.loading}}" alt="{{module.image.alt}}" class="rounded-xl w-full h-auto" />
+  {% endif %}
+  {% if module.embed_field.embed_html %}
+  {{module.embed_field.embed_html}}
+  {% endif %}
+</div>

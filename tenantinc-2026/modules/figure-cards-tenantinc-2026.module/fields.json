@@ -1,0 +1,171 @@
+[ {
+  "id" : "16b7347b-db4f-9052-e925-196b0aefe3aa",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "97ce4116-1c07-9646-65d5-bf9010433510",
+    "name" : "spacing",
+    "label" : "Spacing",
+    "required" : false,
+    "locked" : false,
+    "display_width" : null,
+    "type" : "spacing",
+    "default" : { }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "display_width" : null,
+  "type" : "group",
+  "default" : {
+    "spacing" : { }
+  }
+}, {
+  "id" : "40e67e25-c0d3-d746-1c3f-092a1c66da8f",
+  "name" : "cards_style",
+  "label" : "Cards style",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "white-lg", "White big cards" ], [ "gray-sm", "Gray smaller cards" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "display_width" : null,
+  "type" : "choice",
+  "default" : "white-lg"
+}, {
+  "id" : "f0df5586-ab49-e0f9-d461-ffa3e3c94541",
+  "name" : "card",
+  "label" : "Card",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 1
+  },
+  "children" : [ {
+    "id" : "159df64b-b28d-92bc-49ef-29dfc42590bf",
+    "name" : "card_figure",
+    "label" : "Figure",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text",
+    "default" : ""
+  }, {
+    "id" : "524a2754-c9f2-3720-ecbe-1e05fc68db52",
+    "name" : "card_title",
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text"
+  }, {
+    "id" : "c7f2677b-cbc1-c1b0-97a0-4cc7ae8cf378",
+    "name" : "card_subhead",
+    "label" : "Subhead",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "cards_style",
+      "controlling_value_regex" : "gray-sm",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text"
+  }, {
+    "id" : "f7481672-baeb-b60c-8f97-10e20579855e",
+    "name" : "card_text",
+    "label" : "Text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text"
+  }, {
+    "id" : "34e6719e-c7b4-6d25-3396-d800abc07032",
+    "name" : "is_link",
+    "label" : "Include link",
+    "required" : false,
+    "locked" : false,
+    "display" : "toggle",
+    "display_width" : null,
+    "type" : "boolean",
+    "default" : false
+  }, {
+    "id" : "73c359f6-be38-e27c-a2ce-a394adad3e17",
+    "name" : "link_text",
+    "label" : "Link text",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "card.is_link",
+      "controlling_value_regex" : "true",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text",
+    "default" : "Read full case study"
+  }, {
+    "id" : "877818ef-f10d-78a4-4da3-9ab34dfa3951",
+    "name" : "card_link",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_field_path" : "card.is_link",
+      "controlling_value_regex" : "true",
+      "property" : null,
+      "operator" : "EQUAL",
+      "access" : null
+    },
+    "supported_types" : [ "EXTERNAL", "CONTENT", "BLOG" ],
+    "show_advanced_rel_options" : false,
+    "display_width" : null,
+    "type" : "link",
+    "default" : {
+      "url" : {
+        "content_id" : 135493409149,
+        "href" : null,
+        "type" : "CONTENT"
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "display_width" : null,
+  "type" : "group",
+  "default" : [ {
+    "card_figure" : "",
+    "is_link" : false,
+    "link_text" : "Read full case study",
+    "card_link" : {
+      "url" : {
+        "content_id" : 135493409149,
+        "href" : null,
+        "type" : "CONTENT"
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ]
+} ]

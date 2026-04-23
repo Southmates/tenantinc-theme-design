@@ -1,0 +1,9 @@
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+{% set spacingClasses = ui.spacing_css(module.style.spacing, 'split') if module.style.spacing %}
+
+{% if module.embed_field %}
+  <div class="embed {% if module.custom_class %}{{module.custom_class}}{% endif %}" style="{{spacingClasses}}">
+    {{module.embed_field.embed_html}}
+  </div>
+{% endif %}

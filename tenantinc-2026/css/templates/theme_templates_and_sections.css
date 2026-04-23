@@ -1,0 +1,77 @@
+/* Hero home */
+
+.hero-home .widget-type-rich_text {
+  position: relative;
+}
+
+.hero-home .widget-type-rich_text p {
+  max-width: 42rem;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* Hero internal */
+
+.hero-internal .dnd-column:nth-child(1) {
+  max-width: 32rem;
+}
+
+.hero-internal .widget-type-rich_text p {
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+
+/* CTA */
+
+.cta .widget-type-rich_text p {
+  max-width: 46rem;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta .widget-type-rich_text strong {
+  font-weight: 600
+}
+
+
+/* Product cards */
+
+.product-cards .widget-type-rich_text p {
+  max-width: 46rem;
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+
+/* Occupancy and Demand */
+
+.occupancy-and-demand:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: block;
+  background: url('https://4863644.fs1.hubspotusercontent-na1.net/hubfs/4863644/tenantinc-2026-theme/bg-section-occupancy.svg') bottom center / 100% auto no-repeat; 
+}
+
+.occupancy-and-demand .hs_cos_wrapper_type_rich_text {
+  position: relative;
+  max-width: 768px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+
+/* About */
+.body-container--about, .body-container--home {
+  background: url('https://4863644.fs1.hubspotusercontent-na1.net/hubfs/4863644/tenantinc-2026-theme/bg-cta-small.svg') bottom center / 100% auto no-repeat;
+}

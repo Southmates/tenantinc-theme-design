@@ -1,3 +1,8 @@
 *, *:before, *:after {
   box-sizing: border-box;
 }
+
+* {
+    border-color: hsl(var(--border));
+    outline-color: hsl(var(--ring) / .5);
+}

@@ -1,7 +1,7 @@
 {
-  "label" : "tennantinc-2026",
+  "label" : "Tenant Inc. 2026",
   "preview_path" : "./templates/home.html",
-  "screenshot_path" : "./images/template-previews/home.png",
+  "screenshot_path" : "./images/template-previews/home-template.jpg",
   "enable_domain_stylesheets" : false,
   "is_available_for_new_content" : true,
   "responsive_breakpoints" : [ {

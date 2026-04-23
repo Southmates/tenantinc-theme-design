@@ -1,0 +1,34 @@
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+{% set flex_classes = ui.get_flex_alignment(module.style.alignment.horizontal_align)|trim %}
+
+{% require_css %}
+  <style>
+    {% scope_css %}
+    blockquote {
+      border: 0 none;
+      padding: 0
+    }
+    {% end_scope_css %}
+  </style>
+{% end_require_css %}
+
+
+<div style="{% if module.style.spacing %}{{ ui.spacing_css(module.style.spacing) }}{% endif %}">
+  <div class="flex flex-col {{flex_classes}} gap-3 {% if module.style.alignment.horizontal_align == 'CENTER' %}text-center max-w-4xl mx-auto{% endif %}">
+    <svg width="74" height="74" viewBox="0 0 74 74" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-accent">
+      <path d="M53 1C50.8783 1 48.8434 1.84285 47.3431 3.34315C45.8429 4.84344 45 6.87827 45 9V33C45 35.1217 45.8429 37.1566 47.3431 38.6569C48.8434 40.1571 50.8783 41 53 41C54.0609 41 55.0783 41.4214 55.8284 42.1716C56.5786 42.9217 57 43.9391 57 45V49C57 51.1217 56.1571 53.1566 54.6569 54.6569C53.1566 56.1571 51.1217 57 49 57C47.9391 57 46.9217 57.4214 46.1716 58.1716C45.4214 58.9217 45 59.9391 45 61V69C45 70.0609 45.4214 71.0783 46.1716 71.8284C46.9217 72.5786 47.9391 73 49 73C55.3652 73 61.4697 70.4714 65.9706 65.9706C70.4714 61.4697 73 55.3652 73 49V9C73 6.87827 72.1571 4.84344 70.6569 3.34315C69.1566 1.84285 67.1217 1 65 1H53Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 1C6.87827 1 4.84344 1.84285 3.34315 3.34315C1.84285 4.84344 1 6.87827 1 9V33C1 35.1217 1.84285 37.1566 3.34315 38.6569C4.84344 40.1571 6.87827 41 9 41C10.0609 41 11.0783 41.4214 11.8284 42.1716C12.5786 42.9217 13 43.9391 13 45V49C13 51.1217 12.1571 53.1566 10.6569 54.6569C9.15656 56.1571 7.12173 57 5 57C3.93913 57 2.92172 57.4214 2.17157 58.1716C1.42143 58.9217 1 59.9391 1 61V69C1 70.0609 1.42143 71.0783 2.17157 71.8284C2.92172 72.5786 3.93913 73 5 73C11.3652 73 17.4697 70.4714 21.9706 65.9706C26.4714 61.4697 29 55.3652 29 49V9C29 6.87827 28.1571 4.84344 26.6569 3.34315C25.1566 1.84285 23.1217 1 21 1H9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    
+    {% if module.quote_field %}
+    <blockquote class="font-body text-xl lg:text-3xl font-semibold text-primary leading-snug mb-2">
+      {{module.quote_field}}
+    </blockquote>
+    {% endif %}
+    
+    {% if module.author_field %}
+    <p class="text-secondary text-sm">— {{module.author_field}}</p>
+    {% endif %}
+  </div>
+</div>

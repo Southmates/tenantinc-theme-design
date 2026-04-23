@@ -1,0 +1,13 @@
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+{% set horizontal_align = module.style.alignment.horizontal_align if module.style.alignment else "LEFT" %}
+{% set flex_classes = ui.get_flex_alignment(horizontal_align)|trim %}
+{% set cssClasses = module.custom_classes|default('') %}
+{% set spacingClasses = ui.spacing_css(module.style.spacing, 'split') if module.style.spacing %}
+
+<div class="flex items-center gap-4 {{flex_classes}}"  {% if spacingClasses %}style="{{ spacingClasses }}"{% endif %}>
+  <span class="w-8 h-px {{module.style_visual}}"></span>
+  <div class="font-display text-lg text-{{module.color}}">
+    {{module.richtext_field}}
+  </div>
+</div>

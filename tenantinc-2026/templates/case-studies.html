@@ -1,0 +1,16 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Case Studies
+  screenshotPath: ../images/template-previews/case-studies-template.jpg
+-->
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+{% dnd_area "dnd_area"
+  label="Main section",
+  class="body-container body-container--case-studies"
+%}
+
+{% end_dnd_area %}
+{% endblock body %}

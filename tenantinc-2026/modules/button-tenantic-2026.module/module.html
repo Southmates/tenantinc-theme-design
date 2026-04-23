@@ -1,0 +1,95 @@
+{% import "/tenantinc-2026/macros/icons.html" as icons %}
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+{% require_css %}
+  <style>
+    {% scope_css %}
+
+      {% if module.style.alignment %}
+        .button-wrapper {
+          text-align: {{ module.style.alignment.horizontal_align }};
+        }
+      {% endif %}
+
+      .button svg {
+        height: 16px;
+        width: auto;
+      }
+
+      {% if module.button_style == "black" %}
+        {% set button_bg = "rgba(10,15,20,1)" %}
+        {% set button_border = "rgba(10,15,20,1)" %}
+        {% set button_color = "white" %}
+        {% set button_hover_bg = "rgba(10,15,20,.9)" %}
+        {% set button_hover_border = "rgba(10,15,20,.9)" %}
+        {% set button_hover_color = "white" %}
+
+      {% elif module.button_style == "white" %}
+        {% set button_bg = "white" %}
+        {% set button_border = "white" %}
+        {% set button_color = "var(--color-dark)" %}
+        {% set button_hover_bg = "rgba(255,255,255,.875)" %}
+        {% set button_hover_border = "white" %}
+        {% set button_hover_color = "var(--color-dark)" %}
+
+      {% elif module.button_style == "primary" %}
+        {% set button_bg = "hsl(var(--brand))" %}
+        {% set button_border = "hsl(var(--brand))" %}
+        {% set button_color = "white" %}
+        {% set button_hover_bg = "hsl(var(--brand) / var(--tw-bg-opacity, .9))" %}
+        {% set button_hover_border = "hsl(var(--brand) / var(--tw-border-opacity, .9))" %}
+        {% set button_hover_color = "white" %}
+
+      {% elif module.button_style == "outline_white" %}
+        {% set button_bg = "transparent" %}
+        {% set button_border = "white" %}
+        {% set button_color = "white" %}
+        {% set button_hover_bg = "transparent" %}
+        {% set button_hover_border = "white" %}
+        {% set button_hover_color = "rgba(255,255,255,.25);" %}
+
+      {% elif module.button_style == "link" %}
+        {% set button_bg = "transparent" %}
+        {% set button_border = "transparent" %}
+        {% set button_color = "var(--color-secondary)" %}
+        {% set button_hover_bg = "transparent" %}
+        {% set button_hover_border = "transparent" %}
+        {% set button_hover_color = "var(--color-dark)" %}
+
+      {% endif %}
+
+      .button {
+        background-color: {{ button_bg }};
+        border-color: {{ button_border }};
+        color: {{ button_color }};
+      }
+
+      .button:hover,
+      .button:focus,
+      .button:active {
+        background-color: {{ button_hover_bg }};
+        border-color: {{ button_hover_border }};
+        color: {{ button_hover_color }};
+      }
+
+    {% end_scope_css %}
+  </style>
+{% end_require_css %}
+
+{% set common_classes = 'button flex inline-flex items-center justify-center text-sm whitespace-nowrap leading-normal' %}
+{% set link_classes = 'font-medium px-2 py-2' %}
+{% set not_link_classes = 'border font-semibold px-10 py-3 rounded-full shadow-sm' %}
+
+{% set icon = icons.render_icon(module.icon, "w-4 h-4") %}
+
+{# Button #}
+
+<div class="button-wrapper relative" style="{% if module.style.spacing %}{{ ui.spacing_css(module.style.spacing) }}{% endif %}">
+  <a
+    {{ ui.link_attrs(module.link) }}
+     class="{{common_classes}} {% if module.button_style != 'link' %}{{not_link_classes}}{% else %}{{link_classes}}{% endif %} {% if module.icon != 'none' %}gap-3{% endif %}"
+  >
+    {{ module.button_text|escape_html }}
+    {% if module.icon != 'none' %}{{ icon }}{% endif %}
+  </a>
+</div>

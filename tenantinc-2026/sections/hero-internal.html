@@ -1,0 +1,132 @@
+<!--
+    templateType: section
+    label: Hero (internal) (Tenant Inc 2026)
+    isAvailableForNewContent: true
+    screenshotPath: ../images/section-previews/section-hero-internal.jpg
+    description: "The hero for the internal pages"
+-->
+{% dnd_section
+  class='hero-internal relative',
+  max_width={{ context.max_width or 1340 }},
+  background_image={
+    "background_position": "MIDDLE_CENTER",
+    "background_size": "cover",
+    "image_url": context.background_image_url or "https://4863644.fs1.hubspotusercontent-na1.net/hubfs/4863644/tenantinc-2026-theme/bg-hero-about.svg"
+  },
+  padding={
+    "default": {
+      "bottom": "140px",
+      "top": "140px"
+    },
+    "mobile": {
+      "bottom": "100px",
+      "top": "100px"
+    }
+  }
+%}
+  {% dnd_column
+    offset=0,
+    width=6,
+    padding={
+      "default" : {
+        "bottom" : "32px"
+      }
+    }
+  %}
+    {% dnd_row %}
+      {% dnd_module
+        path="/tenantinc-2026/modules/lead-text-tenantic-2026",
+        offset=0,
+        width=12,
+        color="secondary"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+    {% dnd_row %}
+      {% dnd_module
+        path="/tenantinc-2026/modules/title-tenantic-2026",
+        offset=0,
+        width=12,
+        custom_classes="max-w-lg",
+        size="xl",
+        style={
+          "spacing" : {
+            "padding" : {
+              "bottom" : { },
+              "left" : { },
+              "right" : {
+                "units" : "px",
+                "value" : 0
+              },
+              "top" : { }
+            }
+          }
+        },
+        text_group=[ {
+          "highlight" : false,
+          "text" : "Lorem ipsum consequtur"
+        }, {
+          "highlight" : true,
+          "text" : "amenitir aimael."
+        } ]
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+    {% dnd_row %}
+      {% dnd_module
+        path="/tenantinc-2026/modules/signature-text-tenantic-2026",
+        offset=0,
+        width=12,
+        style={
+          "spacing" : {
+            "margin" : {
+              "bottom" : {
+                "units" : "px",
+                "value" : 48
+              },
+              "top" : {
+                "units" : "px",
+                "value" : 48
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+    {% dnd_row %}
+      {% dnd_module path="@hubspot/rich_text", offset=0, width=12 %}
+        {% module_attribute "html" %}
+          {{ context.content or "<p>Tenant Inc. is the AI-powered platform built specifically for self-storage operators. The platform unifies tenant acquisition, facility operations, revenue management and data intelligence into one connected system designed to help operators grow occupancy, improve operational performance and scale their portfolios with confidence.</p>" }}
+        {% end_module_attribute %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+  {% dnd_column
+    offset=6,
+    width=6
+  %}
+    {% dnd_row %}
+      {% dnd_module
+        path="/tenantinc-2026/modules/image-with-embed-code-tenantic-2026",
+        offset=0,
+        width=12,
+        embed_field={
+          "embed_html": context.embed_html or "<div class=\"absolute -bottom-4 -left-4 bg-white border border-gray-300 px-6 py-4 shadow-lg rounded-xl\"><p class=\"font-display text-primary text-3xl font-bold\">1,500+</p><p class=\"text-secondary text-xs tracking-widest uppercase mt-1\">Facilities Managed</p></div>",
+          "source_type": "html"
+        },
+        image={
+          "alt": "hero-about",
+          "height": 656,
+          "loading": "lazy",
+          "max_height": 656,
+          "max_width": 656,
+          "size_type": "auto",
+          "src": "https://4863644.fs1.hubspotusercontent-na1.net/hubfs/4863644/tenantinc-2026-theme/hero-about.jpg",
+          "width": 656
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

@@ -1,0 +1,131 @@
+[ {
+  "id" : "46298daa-7335-1fda-6736-25738f3a8211",
+  "name" : "style",
+  "label" : "Style",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "48014a14-b9d2-3e05-91e9-185a2923e6e9",
+    "name" : "alignment",
+    "label" : "Alignment",
+    "required" : false,
+    "locked" : false,
+    "alignment_direction" : "BOTH",
+    "display_width" : null,
+    "type" : "alignment",
+    "default" : { }
+  }, {
+    "id" : "6e9cf516-f274-1c16-6727-598ecfe8fc1c",
+    "name" : "spacing",
+    "label" : "Spacing",
+    "required" : false,
+    "locked" : false,
+    "display_width" : null,
+    "type" : "spacing",
+    "default" : { }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "display_width" : null,
+  "type" : "group",
+  "default" : {
+    "alignment" : { },
+    "spacing" : { }
+  }
+}, {
+  "id" : "f784b98c-e542-fc65-b9f8-b0856a800916",
+  "name" : "text_group",
+  "label" : "Text item",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 1
+  },
+  "children" : [ {
+    "id" : "4d7b7711-e382-6313-0c40-552914d58b2e",
+    "name" : "text",
+    "label" : "Text",
+    "required" : false,
+    "locked" : false,
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text",
+    "default" : "Some text"
+  }, {
+    "id" : "fea43239-459c-079d-9245-c9e1359d991a",
+    "name" : "highlight",
+    "label" : "Highlight",
+    "required" : false,
+    "locked" : false,
+    "display" : "toggle",
+    "display_width" : null,
+    "type" : "boolean",
+    "default" : false
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "display_width" : null,
+  "type" : "group",
+  "default" : [ {
+    "text" : "Some text",
+    "highlight" : false
+  } ]
+}, {
+  "id" : "b1e95e4c-46a7-16ac-3f8f-a28510eb46a3",
+  "name" : "tag_field",
+  "label" : "Headline tag",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "h1", "H1" ], [ "h2", "H2" ], [ "h3", "H3" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "display_width" : null,
+  "type" : "choice",
+  "default" : "h1"
+}, {
+  "id" : "2d74f756-9a10-6882-544e-3d66228402fe",
+  "name" : "size",
+  "label" : "Size",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "2xl", "2XL" ], [ "xl", "XL" ], [ "lg", "LG" ], [ "md", "MD" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "display_width" : null,
+  "type" : "choice",
+  "default" : "2xl"
+}, {
+  "id" : "c0332437-21d7-c997-b50d-e48e584e2587",
+  "name" : "color",
+  "label" : "Color",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "brand", "Brand" ], [ "secondary", "Gray" ], [ "primary", "Dark" ], [ "white", "White" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "display_width" : null,
+  "type" : "choice",
+  "default" : "primary"
+}, {
+  "id" : "db5e00b5-7595-5c4a-74bb-2ccc27ad8b91",
+  "name" : "custom_classes",
+  "label" : "CSS classes",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text",
+  "default" : ""
+} ]

@@ -632,7 +632,7 @@ tfoot td {
 }
 
 
-/* Added custom classes */
+/* Added global custom classes */
 
 .font-body {
   font-family: var(--font-body);
@@ -655,6 +655,10 @@ tfoot td {
   color: hsl(var(--secondary));
 }
 
+.text-accent {
+    color: hsl(var(--brand));
+}
+
 .bg-primary {
   background-color: hsl(var(--primary));
 }
@@ -663,13 +667,21 @@ tfoot td {
   background-color: hsl(var(--secondary));
 }
 
-.bg-brand {
+.bg-brand, .bg-accent {
   background-color: hsl(var(--brand));
+}
+
+.bg-obsidian {
+  background-color: hsl(var(--obsidian));
 }
 
 .bg-white {
   --tw-text-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.bg-light-gray {
+  background-color: #D9D9D9
 }
 
 .border-white\/70 {
@@ -687,4 +699,3 @@ tfoot td {
 .hover\:text-primary:hover {
     color: hsl(var(--primary));
 }
-

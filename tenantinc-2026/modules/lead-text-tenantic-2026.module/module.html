@@ -1,0 +1,34 @@
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+{% macro get_color_background(color) %}
+  {% if color == "brand" %}
+    {{ "linear-gradient(90deg, hsl(var(--brand) / 0.45), hsl(var(--brand)), #0A0F14)" }}
+  {% else %}
+    {{ "hsl(var(--" ~ color ~ "))" }}
+  {% endif %}
+{% endmacro %}
+
+{% set horizontal_align = module.style.alignment.horizontal_align if module.style.alignment else "LEFT" %}
+{% set flex_classes = ui.get_flex_alignment(horizontal_align)|trim %}
+{% set pill_background = get_color_background(module.color)|trim %}
+{% set cssClasses = module.custom_classes|default('') %}
+
+<div {% if module.id_module %}id="{{ module.id_module }}"{% endif %} class="lead-text relative flex {{ flex_classes }} {{cssClasses}}" style="{% if module.style.spacing %}{{ ui.spacing_css(module.style.spacing) }}{% endif %}">
+  {% if module.style_visual == "pill" %}
+    <div
+      class="inline-flex rounded-full {{ module.margin_bottom }}"
+      style="padding: 1px; background: {{ pill_background }};"
+    >
+      <p class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2">
+        <span class="h-1.5 w-1.5 rounded-full bg-{{ module.color }}"></span>
+        <span class="font-body text-xs uppercase tracking-widest text-{{ module.color }}">
+          {{ module.text }}
+        </span>
+      </p>
+    </div>
+  {% else %}
+    <p class="font-body text-sm uppercase tracking-[0.3em] text-{{ module.color }} {{ module.margin_bottom }}">
+      {{ module.text }}
+    </p>
+  {% endif %}
+</div>

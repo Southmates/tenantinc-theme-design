@@ -5,9 +5,9 @@
   <style>
     {% scope_css %}
 
-      {% if module.styles.alignment %}
+      {% if module.style.alignment %}
         .button-wrapper {
-          text-align: {{ module.styles.alignment.horizontal_align }};
+          text-align: {{ module.style.alignment.horizontal_align }};
         }
       {% endif %}
 
@@ -80,11 +80,11 @@
 {% set link_classes = 'font-medium px-2 py-2' %}
 {% set not_link_classes = 'border font-semibold px-8 py-3 rounded-full shadow-sm' %}
 
-{% set icon = icons.render_icon(module.icon) %}
+{% set icon = icons.render_icon(module.icon, "w-4 h-4") %}
 
 {# Button #}
 
-<div class="button-wrapper">
+<div class="button-wrapper relative" style="{% if module.style.spacing %}{{ ui.spacing_css(module.style.spacing) }}{% endif %}">
   <a
     {{ ui.link_attrs(module.link) }}
      class="{{common_classes}} {% if module.button_style != 'link' %}{{not_link_classes}}{% else %}{{link_classes}}{% endif %} {% if module.icon != 'none' %}gap-3{% endif %}"

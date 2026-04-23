@@ -2,36 +2,139 @@
   isAvailableForNewContent: false
 -->
 {% macro get_flex_alignment(alignment) %}
+  {% if alignment %}
   {% set map = {
-    "LEFT": "justify-start",
-    "CENTER": "justify-center",
-    "RIGHT": "justify-end"
+    "LEFT": "justify-start items-start",
+    "CENTER": "justify-center items-center",
+    "RIGHT": "justify-end items-end"
   } %}
-  {{ map[alignment] or "justify-start" }}
+  {{ map[alignment] or "justify-start items-start" }}
+  {%- endif -%}
 {% endmacro %}
 
 {% macro link_attrs(link) -%}
-  {%- set href = link.url.href -%}
+  {%- set href = '' -%}
 
-  {%- if link.url.type == "EMAIL_ADDRESS" -%}
+  {%- if link and link.url and link.url.href -%}
+    {%- set href = link.url.href -%}
+  {%- endif -%}
+
+  {%- if link and link.url and link.url.type == "EMAIL_ADDRESS" -%}
     {%- set href = "mailto:" ~ href -%}
-  {%- elif link.url.type == "PHONE_NUMBER" -%}
+  {%- elif link and link.url and link.url.type == "PHONE_NUMBER" -%}
     {%- set href = "tel:" ~ href -%}
-  {%- elif link.url.type == "WHATSAPP_NUMBER" -%}
+  {%- elif link and link.url and link.url.type == "WHATSAPP_NUMBER" -%}
     {%- set href = "https://wa.me/" ~ href|replace("+", "")|escape_url -%}
   {%- endif -%}
 
   {%- set rel = [] -%}
 
-  {%- if link.no_follow -%}
+  {%- if link and link.no_follow -%}
     {%- do rel.append("nofollow") -%}
   {%- endif -%}
 
-  {%- if link.open_in_new_tab -%}
+  {%- if link and link.open_in_new_tab -%}
     {%- do rel.append("noopener") -%}
   {%- endif -%}
 
   href="{{ href }}"
-  {%- if link.open_in_new_tab %} target="_blank"{% endif -%}
+  {%- if link and link.open_in_new_tab %} target="_blank"{% endif -%}
   {%- if rel|length %} rel="{{ rel|join(' ') }}"{% endif -%}
 {%- endmacro %}
+
+
+<!-- Get spacing css rules from module style field -->
+{% macro spacing_side_value(side) -%}
+  {%- if side is number -%}
+    {{- side -}}px
+  {%- elif side is string and side|trim != '' -%}
+    {{- side|trim -}}
+  {%- elif side.value is defined and side.value != null and side.value != '' -%}
+    {{- side.value -}}{{- side.unit|default('px') -}}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro spacing_css(spacing, output_mode='shorthand') -%}
+  {%- if not spacing -%}
+    {{- '' -}}
+  {%- else -%}
+    {%- set padding_top = spacing_side_value(spacing.padding.top) -%}
+    {%- set padding_right = spacing_side_value(spacing.padding.right) -%}
+    {%- set padding_bottom = spacing_side_value(spacing.padding.bottom) -%}
+    {%- set padding_left = spacing_side_value(spacing.padding.left) -%}
+
+    {%- set margin_top = spacing_side_value(spacing.margin.top) -%}
+    {%- set margin_right = spacing_side_value(spacing.margin.right) -%}
+    {%- set margin_bottom = spacing_side_value(spacing.margin.bottom) -%}
+    {%- set margin_left = spacing_side_value(spacing.margin.left) -%}
+
+    {%- if output_mode == 'split' -%}
+      {%- if padding_top -%}padding-top: {{- padding_top -}};{%- endif -%}
+      {%- if padding_right -%}padding-right: {{- padding_right -}};{%- endif -%}
+      {%- if padding_bottom -%}padding-bottom: {{- padding_bottom -}};{%- endif -%}
+      {%- if padding_left -%}padding-left: {{- padding_left -}};{%- endif -%}
+      {%- if margin_top -%}margin-top: {{- margin_top -}};{%- endif -%}
+      {%- if margin_right -%}margin-right: {{- margin_right -}};{%- endif -%}
+      {%- if margin_bottom -%}margin-bottom: {{- margin_bottom -}};{%- endif -%}
+      {%- if margin_left -%}margin-left: {{- margin_left -}};{%- endif -%}
+    {%- else -%}
+      {%- if padding_top or padding_right or padding_bottom or padding_left -%}
+        padding: {{- padding_top|default('0', true) -}} {{- padding_right|default('0', true) -}} {{- padding_bottom|default('0', true) -}} {{- padding_left|default('0', true) -}};
+      {%- endif -%}
+      {%- if margin_top or margin_right or margin_bottom or margin_left -%}
+        margin: {{- margin_top|default('0', true) -}} {{- margin_right|default('0', true) -}} {{- margin_bottom|default('0', true) -}} {{- margin_left|default('0', true) -}};
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endmacro %}
+
+
+<!-- Set button styles -->
+{% macro get_button_style(button_style) -%}
+  {%- set style_map = {
+    "black": {
+      "bg": "rgba(10,15,20,1)",
+      "border": "rgba(10,15,20,1)",
+      "color": "white",
+      "hover_bg": "rgba(10,15,20,.9)",
+      "hover_border": "rgba(10,15,20,.9)",
+      "hover_color": "white"
+    },
+    "white": {
+      "bg": "white",
+      "border": "white",
+      "color": "var(--color-dark)",
+      "hover_bg": "rgba(10,15,20,.05)",
+      "hover_border": "white",
+      "hover_color": "var(--color-dark)"
+    },
+    "primary": {
+      "bg": "hsl(var(--brand))",
+      "border": "hsl(var(--brand))",
+      "color": "white",
+      "hover_bg": "hsl(var(--brand) / var(--tw-bg-opacity, .9))",
+      "hover_border": "hsl(var(--brand) / var(--tw-border-opacity, .9))",
+      "hover_color": "white"
+    },
+    "outline_white": {
+      "bg": "white",
+      "border": "rgba(10,15,20,.2)",
+      "color": "var(--color-dark)",
+      "hover_bg": "white",
+      "hover_border": "rgba(10,15,20,.2)",
+      "hover_color": "var(--color-dark)"
+    },
+    "link": {
+      "bg": "transparent",
+      "border": "transparent",
+      "color": "var(--color-secondary)",
+      "hover_bg": "transparent",
+      "hover_border": "transparent",
+      "hover_color": "var(--color-dark)"
+    }
+  } -%}
+
+  {{- style_map[button_style]|default(style_map["black"])|tojson -}}
+{%- endmacro %}
+
+

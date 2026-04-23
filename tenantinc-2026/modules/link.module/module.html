@@ -1,5 +1,5 @@
 {% import "/tenantinc-2026/macros/helpers.html" as ui %}
 
-<a {{ ui.link_attrs(module.link_field) }} {% if module.css_classes %}class="{{ module.css_classes }}"{% endif %}>
+<a {{ ui.link_attrs(module.link_field) }} {% if module.css_classes %}class="{{ module.custom_classes }}"{% endif %}  style="{% if module.style.spacing %}{{ ui.spacing_css(module.style.spacing) }}{% endif %}">
   {{ module.link_label }}
 </a>

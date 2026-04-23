@@ -1,0 +1,67 @@
+{% import "/tenantinc-2026/macros/icons.html" as icons %}
+{% import "/tenantinc-2026/macros/helpers.html" as ui %}
+
+{% set spacingClasses = ui.spacing_css(module.style.spacing, 'split') if module.style.spacing %}
+
+<div class="product-card-wrapper grid grid-cols-1 lg:grid-cols-3 gap-4" {% if spacingClasses %}style="{{ spacingClasses }}"{% endif %}>
+  {% for item in module.card %}
+  <div>
+    <div
+      class="product-card-item hover:bg-white border border-gray-300 transition-colors duration-300 group rounded-xl relative"
+    >
+      {% if item.bottom_image.src %}
+      <img 
+        src="{{item.bottom_image.src}}"
+        loading="{{item.bottom_image.loading}}" 
+        alt="{{item.bottom_image.alt}}" 
+        class="rounded-xl w-full h-auto absolute bottom-0 left-0 z-0" 
+      />
+      {% endif %}
+      <div class="relative" {% if item.bottom_image.src %}style="padding-bottom: 60%"{% endif %}>
+        {% if item.top_image.src %}
+        <div class="px-10 py-12 lg:py-16 text-center">
+          <img 
+            src="{{item.top_image.src}}" 
+            loading="{{item.top_image.loading}}" 
+            alt="{{item.top_image.alt}}" 
+            class="mx-auto w-auto"
+            style="height:54px; max-width: 100%" 
+          />
+        </div>
+        {% endif %}
+        <div class="pb-10 px-8 lg:pb-12 lg:px-10">
+          {% if item.title %}
+          <h3 class="font-body text-xl font-bold text-primary mb-8">{{ item.title }}</h3>
+          {% endif %}
+          {% if item.text %}
+          <div class="font-body text-secondary text-sm leading-relaxed mb-6">
+            {{ item.text }}
+          </div>
+          {% endif %}
+          <div class="flex items-center justify-between">
+             <div>
+                {% if item.figure %}
+                <p class="font-body text-3xl font-bold text-primary">{{ item.figure }}</p>
+                {% endif %}
+                {% if item.figure_description %}
+                <p class="text-secondary text-xs mt-1">{{ item.figure_description }}</p>
+                {% endif %}
+             </div>
+
+             {% if item.link_field.url.href %}
+             {% set icon = icons.render_icon("arrow-right", "w-4 h-4") %}
+             <a
+               {{ ui.link_attrs(item.link_field) }}
+               class="flex items-center gap-1 text-secondary group-hover:text-brand transition-colors duration-200 font-medium text-sm select-none"
+             >
+                Learn more
+                {{ icon }}
+             </a>
+             {% endif %}
+           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>

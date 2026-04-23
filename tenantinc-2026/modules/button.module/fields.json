@@ -29,7 +29,7 @@
   }
 }, {
   "id" : "styles",
-  "name" : "styles",
+  "name" : "style",
   "label" : "Styles",
   "required" : false,
   "locked" : false,
@@ -58,7 +58,10 @@
   "group_occurrence_meta" : null,
   "display_width" : null,
   "type" : "group",
-  "default" : { }
+  "default" : {
+    "spacing" : { },
+    "alignment" : { }
+  }
 }, {
   "id" : "99cfccae-a72c-ba83-872d-d7cda0b65789",
   "name" : "button_style",
